@@ -1,0 +1,165 @@
+/* Text roles, from Sparks Effect's theme.css with the site's card title added.
+   Each sets the whole type recipe except colour, which stays a separate
+   utility so hover:, aria-pressed: and disabled: variants keep working on it.
+   t-error is the one role whose colour is part of what it means.
+
+   Old names on andrewcgraves.com: .t-header is t-display, .t-caption is
+   t-note, .t-microlabel is t-eyebrow, .t-btn is t-action. */
+@source inline("t-{display,h2,h3,card-title,subhead,wordmark,lead,body,field,meta,note,error,eyebrow,action,tag}");
+
+@utility t-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: var(--text-display--letter-spacing);
+  font-style: normal;
+}
+
+@utility t-h2 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-style: normal;
+}
+
+@utility t-h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: var(--text-h3--letter-spacing);
+  font-style: normal;
+}
+
+@utility t-card-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--text-card-title);
+  line-height: var(--text-card-title--line-height);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: var(--text-card-title--letter-spacing);
+  font-style: normal;
+}
+
+@utility t-subhead {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-style: normal;
+}
+
+@utility t-wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-wordmark);
+  line-height: 1.5;
+  font-weight: var(--text-wordmark--font-weight);
+  text-transform: none;
+  letter-spacing: var(--text-wordmark--letter-spacing);
+  font-style: normal;
+}
+
+@utility t-lead {
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  font-style: normal;
+}
+
+@utility t-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  font-style: normal;
+}
+
+/* Typed values sit inside italic uppercase labels, so upright, as-authored and
+   untracked are set explicitly rather than left to inherit. */
+@utility t-field {
+  font-family: var(--font-body);
+  font-size: var(--text-field);
+  line-height: 1.5;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  font-style: normal;
+}
+
+@utility t-meta {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  font-style: normal;
+}
+
+@utility t-note {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  font-style: italic;
+}
+
+@utility t-error {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  font-style: normal;
+  color: var(--color-error);
+}
+
+@utility t-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-micro);
+  line-height: 1.5;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--text-micro--letter-spacing);
+  font-style: italic;
+}
+
+@utility t-action {
+  font-family: var(--font-display);
+  font-size: var(--text-btn);
+  line-height: 1.5;
+  font-weight: var(--text-btn--font-weight);
+  text-transform: uppercase;
+  letter-spacing: var(--text-btn--letter-spacing);
+  font-style: normal;
+}
+
+@utility t-tag {
+  font-family: var(--font-display);
+  font-size: var(--text-micro);
+  line-height: 1.5;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-style: normal;
+}
