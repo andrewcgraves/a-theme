@@ -173,7 +173,7 @@ const html = `<!doctype html>
     <h1 class="t-display text-ink-true">Theme preview</h1>
     <p class="t-lead text-ink-muted">Every token, text role, recipe, component class and asset in the library, drawn with the built CSS.</p>
   </header>
-  ${section("colors", "Colours", `<div class="grid grid-cols-6 gap-6">${colours}</div>`)}
+  ${section("colors", "Colors", `<div class="grid grid-cols-6 gap-6">${colours}</div>`)}
   ${section("type", "Text roles", `<div class="flex flex-col gap-5">${type}</div>`)}
   ${section("buttons", "Buttons", buttons)}
   ${section("fields", "Fields", fields)}
