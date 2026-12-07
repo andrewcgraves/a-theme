@@ -184,6 +184,17 @@ Civic Scanner differs much more, and nothing in it was changed:
 Imported into Civic Scanner as it stands, `theme.css` would turn its focus ring coral and change
 its surface and ink colours wherever its own `@theme` doesn't come after the import.
 
+## Preview
+
+Every token, text role, recipe, component class, icon, and logo, as rendered in Chromium:
+
+![Every part of the theme on one page](docs/screenshots/overview.png)
+
+One image per section is in [`docs/screenshots/`](docs/screenshots/). `pnpm preview` builds the
+page at `preview/index.html` from `dist/`, so it shows exactly what the apps get. CI screenshots it
+on every PR and uploads the images as the `screenshots` artifact; add the `screenshots` label to a
+PR to have CI commit fresh images to its branch.
+
 ## Develop
 
 ```sh
@@ -193,6 +204,8 @@ pnpm test          # contrast checks, recipe rules, and a real Tailwind build of
 pnpm typecheck
 pnpm format:check
 pnpm check:dist    # fails if dist/ isn't what src/ and css/ build
+pnpm preview       # builds preview/index.html; open it in a browser
+pnpm screenshots   # preview, then docs/screenshots/*.png (needs a Playwright Chromium)
 ```
 
 Change tokens in `src/tokens.ts` and the hand-written CSS in `css/`, never in `dist/`. Commit the
