@@ -32,6 +32,10 @@ jobs:
     # then it commits fresh images in docs/screenshots/ to the PR's branch.
     permissions:
       contents: write
+    # A label and a push can start two runs on one branch at once; keep the newest.
+    concurrency:
+      group: screenshots-${{ github.head_ref || github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,4 +66,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update component screenshots"
+          git pull --rebase origin "${{ github.head_ref }}"
           git push
