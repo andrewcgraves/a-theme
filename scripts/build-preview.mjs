@@ -17,13 +17,13 @@ const svg = (path) => readFileSync(join(root, "assets", path), "utf8").replace(/
 function section(id, title, body) {
   return `
 <section id="${id}" class="flex flex-col gap-6 border-t border-border py-10">
-  <h2 class="t-h2 text-ink-true">${title}</h2>
+  <h2 class="t-heading text-ink-true">${title}</h2>
   ${body}
 </section>`;
 }
 
 function label(text) {
-  return `<span class="t-eyebrow text-ink-muted">${esc(text)}</span>`;
+  return `<span class="t-label text-ink-muted">${esc(text)}</span>`;
 }
 
 const colours = Object.entries(tokens.color)
@@ -33,7 +33,7 @@ const colours = Object.entries(tokens.color)
     <div class="h-16 w-full rounded-box border border-border" style="background: var(--color-${name})"></div>
     <figcaption class="flex flex-col">
       <span class="t-subhead text-ink">${name}</span>
-      <span class="t-meta text-ink-muted">${value}</span>
+      <span class="t-small text-ink-muted">${value}</span>
     </figcaption>
   </figure>`
   )
@@ -41,27 +41,21 @@ const colours = Object.entries(tokens.color)
 
 const roles = [
   ["t-display", "Travel further by rail"],
-  ["t-h2", "Section heading"],
-  ["t-h3", "Smaller heading"],
-  ["t-card-title", "Card or row title"],
-  ["t-subhead", "Small bold heading"],
-  ["t-wordmark", "Sparks Effect"],
+  ["t-heading", "Section heading"],
+  ["t-title", "Card, row or sub-section title"],
+  ["t-subhead", "Small bold heading or an app's name"],
   ["t-lead", "An intro paragraph that sets up the page in a sentence or two."],
   ["t-body", "Body copy for everything else. It reads at 16px with generous leading."],
-  ["t-field", "Typed value in a field"],
-  ["t-meta", "Small upright detail, like a date"],
-  ["t-note", "A small italic caption under a figure"],
-  ["t-error", "Something went wrong with that request."],
-  ["t-eyebrow", "Eyebrow label"],
+  ["t-small", "Small text: typed values, dates, notes and errors"],
+  ["t-label", "Label, eyebrow or tag"],
   ["t-action", "Button text"],
-  ["t-tag", "Tag"],
 ];
 const type = roles
   .map(
     ([role, sample]) => `
   <div class="grid grid-cols-[9rem_1fr] items-baseline gap-6">
     ${label(role)}
-    <span class="${role} ${role === "t-error" ? "" : "text-ink"}">${sample}</span>
+    <span class="${role} text-ink">${sample}</span>
   </div>`
   )
   .join("");
@@ -76,7 +70,7 @@ const buttons = `
   <button class="${recipes.DESTRUCTIVE_BUTTON_CLASS}">Delete</button>
 </div>
 <div class="flex flex-wrap items-center gap-4">
-  <span class="rounded-field border px-3 py-1.5 t-field ${recipes.SELECTED_CHOICE_CLASS}">Selected choice</span>
+  <span class="rounded-field border px-3 py-1.5 t-small ${recipes.SELECTED_CHOICE_CLASS}">Selected choice</span>
 </div>`;
 
 const fields = `
@@ -97,8 +91,8 @@ const links = `
   </div>
   <p class="t-body text-ink-muted">Body text with an <a href="#links" class="${recipes.INLINE_LINK_CLASS}">inline link</a> in it.</p>
   <div class="grid max-w-xl grid-cols-2 gap-4">
-    <a href="#links" class="${recipes.LIST_CARD_LINK_CLASS}"><span class="t-subhead">List card link</span><span class="t-meta text-ink-muted">A detail line</span></a>
-    <div class="${recipes.LIST_CARD_FRAME_CLASS}"><span class="t-subhead">List card frame</span><span class="t-meta text-ink-muted">Not a link</span></div>
+    <a href="#links" class="${recipes.LIST_CARD_LINK_CLASS}"><span class="t-subhead">List card link</span><span class="t-small text-ink-muted">A detail line</span></a>
+    <div class="${recipes.LIST_CARD_FRAME_CLASS}"><span class="t-subhead">List card frame</span><span class="t-small text-ink-muted">Not a link</span></div>
   </div>
 </div>`;
 
@@ -128,17 +122,17 @@ const icons = readdirSync(join(root, "assets", "icons"))
     (file) => `
   <figure class="flex flex-col items-center gap-2 text-ink">
     <span class="block size-8 [&>svg]:size-8">${svg(`icons/${file}`)}</span>
-    <figcaption class="t-meta text-ink-muted">${file}</figcaption>
+    <figcaption class="t-small text-ink-muted">${file}</figcaption>
   </figure>`
   )
   .join("");
 
 const logos = `
 <div class="flex flex-wrap items-end gap-10">
-  <figure class="flex flex-col gap-2"><span class="block w-16">${svg("logos/ag-mark.svg")}</span><figcaption class="t-meta text-ink-muted">ag-mark.svg</figcaption></figure>
-  <figure class="flex flex-col gap-2"><img class="size-16" src="../assets/logos/ag-mark-64.png" alt="" /><figcaption class="t-meta text-ink-muted">ag-mark-64.png</figcaption></figure>
-  <figure class="flex flex-col gap-2"><img class="size-8" src="../assets/logos/favicon.ico" alt="" /><figcaption class="t-meta text-ink-muted">favicon.ico</figcaption></figure>
-  <figure class="flex flex-col gap-2"><img class="size-32" src="../assets/logos/ag-logo-large-dark.svg" alt="" /><figcaption class="t-meta text-ink-muted">ag-logo-large-dark.svg</figcaption></figure>
+  <figure class="flex flex-col gap-2"><span class="block w-16">${svg("logos/ag-mark.svg")}</span><figcaption class="t-small text-ink-muted">ag-mark.svg</figcaption></figure>
+  <figure class="flex flex-col gap-2"><img class="size-16" src="../assets/logos/ag-mark-64.png" alt="" /><figcaption class="t-small text-ink-muted">ag-mark-64.png</figcaption></figure>
+  <figure class="flex flex-col gap-2"><img class="size-8" src="../assets/logos/favicon.ico" alt="" /><figcaption class="t-small text-ink-muted">favicon.ico</figcaption></figure>
+  <figure class="flex flex-col gap-2"><img class="size-32" src="../assets/logos/ag-logo-large-dark.svg" alt="" /><figcaption class="t-small text-ink-muted">ag-logo-large-dark.svg</figcaption></figure>
 </div>`;
 
 const shape = `
@@ -146,13 +140,13 @@ const shape = `
   ${Object.keys(tokens.radius)
     .map(
       (r) =>
-        `<figure class="flex flex-col gap-2"><div class="size-20 rounded-${r} bg-surface border border-border"></div><figcaption class="t-meta text-ink-muted">rounded-${r}</figcaption></figure>`
+        `<figure class="flex flex-col gap-2"><div class="size-20 rounded-${r} bg-surface border border-border"></div><figcaption class="t-small text-ink-muted">rounded-${r}</figcaption></figure>`
     )
     .join("")}
   ${Object.keys(tokens.shadow)
     .map(
       (s) =>
-        `<figure class="flex flex-col gap-2"><div class="size-20 rounded-box bg-white shadow-${s}"></div><figcaption class="t-meta text-ink-muted">shadow-${s}</figcaption></figure>`
+        `<figure class="flex flex-col gap-2"><div class="size-20 rounded-box bg-white shadow-${s}"></div><figcaption class="t-small text-ink-muted">shadow-${s}</figcaption></figure>`
     )
     .join("")}
 </div>`;
@@ -169,7 +163,7 @@ const html = `<!doctype html>
 <body>
 <main class="mx-auto flex max-w-(--page-max-width) flex-col px-(--page-gutter) py-12">
   <header class="flex flex-col gap-3 pb-10">
-    <span class="t-eyebrow text-ink-muted">a-theme</span>
+    <span class="t-label text-ink-muted">a-theme</span>
     <h1 class="t-display text-ink-true">Theme preview</h1>
     <p class="t-lead text-ink-muted">Every token, text role, recipe, component class and asset in the library, drawn with the built CSS.</p>
   </header>

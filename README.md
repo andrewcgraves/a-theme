@@ -65,27 +65,24 @@ In the app's main stylesheet, after Tailwind:
 ```
 
 That gives every app the same utilities: `text-ink`, `bg-surface`, `border-border`, `bg-coral/10`,
-`font-display`, `text-btn`, `rounded-field`, `shadow-panel`, `ease-smooth` and the rest, plus the
-text roles:
+`font-display`, `rounded-field`, `shadow-panel`, `ease-smooth` and the rest, plus nine text roles,
+one per purpose. Headings, labels and buttons use Inter; reading text uses Open Sans.
 
-| Role           | Use                            | Was on andrewcgraves.com |
-| -------------- | ------------------------------ | ------------------------ |
-| `t-display`    | Page title                     | `.t-header`              |
-| `t-h2`, `t-h3` | Section headings               | `.t-h2`, `.t-h3`         |
-| `t-card-title` | Card and list-row titles       | `.t-card-title`          |
-| `t-subhead`    | Small bold heading             |                          |
-| `t-wordmark`   | An app's name in its header    |                          |
-| `t-lead`       | Intro paragraph                | `.t-lead`                |
-| `t-body`       | Body copy                      | `.t-body`                |
-| `t-field`      | Typed values in inputs         |                          |
-| `t-meta`       | Small upright detail           |                          |
-| `t-note`       | Small italic caption           | `.t-caption`             |
-| `t-error`      | Error message, colour included |                          |
-| `t-eyebrow`    | Italic uppercase label         | `.t-microlabel`          |
-| `t-action`     | Button and nav text            | `.t-btn`                 |
-| `t-tag`        | Bold uppercase tag             |                          |
+| Role        | Use                                | Replaces                                   |
+| ----------- | ---------------------------------- | ------------------------------------------ |
+| `t-display` | Page title                         | site `.t-header`                           |
+| `t-heading` | Section heading                    | `t-h2`                                     |
+| `t-title`   | Card, row and sub-section titles   | `t-h3`, `t-card-title`                     |
+| `t-subhead` | Small bold heading, an app's name  | `t-wordmark`                               |
+| `t-lead`    | Intro paragraph                    |                                            |
+| `t-body`    | Body copy                          |                                            |
+| `t-small`   | Typed values, dates, notes, errors | `t-field`, `t-meta`, `t-note`, `t-error`   |
+| `t-label`   | Field labels, eyebrows, tags       | `t-eyebrow`, `t-tag`, site `.t-microlabel` |
+| `t-action`  | Button, nav and action-link text   | site `.t-btn`                              |
 
-Each role sets everything but colour, so pair it with a colour utility: `t-h2 text-ink-true`.
+Each role sets everything but colour, so pair it with a colour utility: `t-heading text-ink-true`.
+A variant is a utility, not a new role: `t-small text-error` for an error, `t-small italic` for a
+caption. `test/typography.test.ts` fails if two roles end up looking the same.
 
 ### Recipes
 
@@ -159,8 +156,10 @@ grows a second palette.
 
 These are the choices made here. Each is one value in `src/tokens.ts` or `css/` to change.
 
-- **Eyebrow size.** The site's micro label is 10px; Sparks Effect's is 12px. This uses 12px for
-  legibility.
+- **Labels.** The site's micro label is 10px; Sparks Effect's eyebrow is 12px italic Open Sans and
+  its tag 12px bold Inter. This has one `t-label`: 12px Inter semibold, upright, uppercase.
+- **Titles.** The site's card title is 24px; Sparks Effect's h3 is 20px. This has one `t-title`
+  at 20px, and Sparks Effect's 17px wordmark folds into the 16px `t-subhead`.
 - **Text selection.** The site selects in solid coral with white text (3.4:1). This uses Sparks
   Effect's ink on a 30% coral tint.
 - **Focus ring.** The site draws 2px with a 3px offset; Sparks Effect draws a 1px hairline. This

@@ -35,7 +35,12 @@ export const font = {
   display: `"Inter Variable", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif`,
   body: `"Open Sans Variable", "Open Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif`,
 };
-/** Tailwind 4 type scale: each becomes `text-<name>` with its line height and tracking. */
+/**
+ * Tailwind 4 type scale, one step per purpose: each becomes `text-<name>` with
+ * its line height, tracking and weight, and css/typography.css turns each into
+ * a `t-<name>` role that adds the family. Headings, labels and buttons are set
+ * in the display face; reading text in the body face.
+ */
 export const text = {
   display: {
     size: "clamp(36px, 6vw, 64px)",
@@ -43,16 +48,14 @@ export const text = {
     letterSpacing: "-0.02em",
     fontWeight: "700",
   },
-  h2: { size: "28px", lineHeight: "1.15", letterSpacing: "-0.01em", fontWeight: "700" },
-  h3: { size: "20px", lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" },
-  "card-title": { size: "24px", lineHeight: "1", letterSpacing: "-0.01em", fontWeight: "700" },
-  lead: { size: "clamp(18px, 1.6vw, 21px)", lineHeight: "1.6" },
-  body: { size: "16px", lineHeight: "1.65" },
-  field: { size: "14px" },
-  caption: { size: "13px", lineHeight: "1.5" },
-  micro: { size: "12px", letterSpacing: "0.12em" },
-  btn: { size: "13px", letterSpacing: "0.06em", fontWeight: "700" },
-  wordmark: { size: "17px", letterSpacing: "-0.02em", fontWeight: "700" },
+  heading: { size: "28px", lineHeight: "1.15", letterSpacing: "-0.01em", fontWeight: "700" },
+  title: { size: "20px", lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" },
+  subhead: { size: "16px", lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "700" },
+  lead: { size: "clamp(18px, 1.6vw, 21px)", lineHeight: "1.6", fontWeight: "400" },
+  body: { size: "16px", lineHeight: "1.65", fontWeight: "400" },
+  small: { size: "14px", lineHeight: "1.5", fontWeight: "400" },
+  label: { size: "12px", lineHeight: "1.5", letterSpacing: "0.08em", fontWeight: "600" },
+  action: { size: "13px", lineHeight: "1.5", letterSpacing: "0.06em", fontWeight: "700" },
 };
 export const radius = {
   field: "0.25rem",

@@ -29,7 +29,12 @@ export declare const font: {
   readonly display: '"Inter Variable", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
   readonly body: '"Open Sans Variable", "Open Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
 };
-/** Tailwind 4 type scale: each becomes `text-<name>` with its line height and tracking. */
+/**
+ * Tailwind 4 type scale, one step per purpose: each becomes `text-<name>` with
+ * its line height, tracking and weight, and css/typography.css turns each into
+ * a `t-<name>` role that adds the family. Headings, labels and buttons are set
+ * in the display face; reading text in the body face.
+ */
 export declare const text: {
   readonly display: {
     readonly size: "clamp(36px, 6vw, 64px)";
@@ -37,51 +42,49 @@ export declare const text: {
     readonly letterSpacing: "-0.02em";
     readonly fontWeight: "700";
   };
-  readonly h2: {
+  readonly heading: {
     readonly size: "28px";
     readonly lineHeight: "1.15";
     readonly letterSpacing: "-0.01em";
     readonly fontWeight: "700";
   };
-  readonly h3: {
+  readonly title: {
     readonly size: "20px";
     readonly lineHeight: "1.2";
     readonly letterSpacing: "-0.01em";
     readonly fontWeight: "700";
   };
-  readonly "card-title": {
-    readonly size: "24px";
-    readonly lineHeight: "1";
+  readonly subhead: {
+    readonly size: "16px";
+    readonly lineHeight: "1.25";
     readonly letterSpacing: "-0.01em";
     readonly fontWeight: "700";
   };
   readonly lead: {
     readonly size: "clamp(18px, 1.6vw, 21px)";
     readonly lineHeight: "1.6";
+    readonly fontWeight: "400";
   };
   readonly body: {
     readonly size: "16px";
     readonly lineHeight: "1.65";
+    readonly fontWeight: "400";
   };
-  readonly field: {
+  readonly small: {
     readonly size: "14px";
+    readonly lineHeight: "1.5";
+    readonly fontWeight: "400";
   };
-  readonly caption: {
+  readonly label: {
+    readonly size: "12px";
+    readonly lineHeight: "1.5";
+    readonly letterSpacing: "0.08em";
+    readonly fontWeight: "600";
+  };
+  readonly action: {
     readonly size: "13px";
     readonly lineHeight: "1.5";
-  };
-  readonly micro: {
-    readonly size: "12px";
-    readonly letterSpacing: "0.12em";
-  };
-  readonly btn: {
-    readonly size: "13px";
     readonly letterSpacing: "0.06em";
-    readonly fontWeight: "700";
-  };
-  readonly wordmark: {
-    readonly size: "17px";
-    readonly letterSpacing: "-0.02em";
     readonly fontWeight: "700";
   };
 };
@@ -139,51 +142,49 @@ export declare const tokens: {
       readonly letterSpacing: "-0.02em";
       readonly fontWeight: "700";
     };
-    readonly h2: {
+    readonly heading: {
       readonly size: "28px";
       readonly lineHeight: "1.15";
       readonly letterSpacing: "-0.01em";
       readonly fontWeight: "700";
     };
-    readonly h3: {
+    readonly title: {
       readonly size: "20px";
       readonly lineHeight: "1.2";
       readonly letterSpacing: "-0.01em";
       readonly fontWeight: "700";
     };
-    readonly "card-title": {
-      readonly size: "24px";
-      readonly lineHeight: "1";
+    readonly subhead: {
+      readonly size: "16px";
+      readonly lineHeight: "1.25";
       readonly letterSpacing: "-0.01em";
       readonly fontWeight: "700";
     };
     readonly lead: {
       readonly size: "clamp(18px, 1.6vw, 21px)";
       readonly lineHeight: "1.6";
+      readonly fontWeight: "400";
     };
     readonly body: {
       readonly size: "16px";
       readonly lineHeight: "1.65";
+      readonly fontWeight: "400";
     };
-    readonly field: {
+    readonly small: {
       readonly size: "14px";
+      readonly lineHeight: "1.5";
+      readonly fontWeight: "400";
     };
-    readonly caption: {
+    readonly label: {
+      readonly size: "12px";
+      readonly lineHeight: "1.5";
+      readonly letterSpacing: "0.08em";
+      readonly fontWeight: "600";
+    };
+    readonly action: {
       readonly size: "13px";
       readonly lineHeight: "1.5";
-    };
-    readonly micro: {
-      readonly size: "12px";
-      readonly letterSpacing: "0.12em";
-    };
-    readonly btn: {
-      readonly size: "13px";
       readonly letterSpacing: "0.06em";
-      readonly fontWeight: "700";
-    };
-    readonly wordmark: {
-      readonly size: "17px";
-      readonly letterSpacing: "-0.02em";
       readonly fontWeight: "700";
     };
   };

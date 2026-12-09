@@ -27,7 +27,7 @@ describe("dist/theme.css in a Tailwind 4 build", () => {
   });
 
   it("emits the text roles without an app using them", () => {
-    for (const role of ["t-display", "t-h2", "t-card-title", "t-eyebrow", "t-action", "t-error"]) {
+    for (const role of ["t-display", "t-heading", "t-title", "t-label", "t-action", "t-small"]) {
       expect(css).toContain(`.${role} {`);
     }
   });
@@ -35,7 +35,7 @@ describe("dist/theme.css in a Tailwind 4 build", () => {
   it("generates the classes the recipes use, from inside the package", () => {
     expect(css).toContain(".bg-coral\\/10");
     expect(css).toContain(".pointer-coarse\\:min-h-11");
-    expect(css).toContain(".text-btn");
+    expect(css).toContain(".t-action {");
     expect(css).toContain(".rounded-\\(--radius-field\\)");
   });
 
