@@ -57,6 +57,8 @@ jobs:
           github.event_name == 'pull_request' &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           contains(github.event.pull_request.labels.*.name, 'screenshots')
+        env:
+          BRANCH: ${{ github.head_ref }}
         run: |
           git add docs/screenshots
           if git diff --cached --quiet; then
@@ -66,5 +68,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update component screenshots"
-          git pull --rebase origin "${{ github.head_ref }}"
+          git pull --rebase origin "$BRANCH"
           git push
