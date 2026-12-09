@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+test/.out/
+.DS_Store
+
+# Built by `pnpm preview`
+preview/index.html
+preview/preview.css
+preview/files/

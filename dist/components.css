@@ -1,0 +1,87 @@
+/* Small shared pieces that are easier as classes than as class strings.
+   Import after theme.css. */
+@layer components {
+  /* Nav pill from andrewcgraves.com: text that grows into an ink pill on
+     hover or when current. Mark the current page with data-active="true" or
+     aria-current="page". */
+  .nav-pill {
+    display: grid;
+    place-content: center;
+    height: 100%;
+    padding-inline: 0;
+    border-radius: var(--radius-box);
+    color: var(--color-ink);
+    transition:
+      background 200ms ease-in-out,
+      padding-inline 200ms ease-in-out,
+      color 200ms ease-in-out;
+  }
+
+  .nav-pill:hover,
+  .nav-pill[data-active="true"],
+  .nav-pill[aria-current="page"] {
+    background: var(--color-ink-true);
+    padding-inline: 1rem;
+    color: var(--color-white);
+  }
+
+  /* Arrow that nudges in its direction while its link is hovered. Put
+     .arrow-link on the link and .arrow-right or .arrow-left on the icon. */
+  .arrow-right,
+  .arrow-left {
+    display: inline-flex;
+    transition: transform 220ms var(--ease-smooth);
+  }
+
+  .arrow-link:hover .arrow-right {
+    transform: translateX(3px);
+  }
+
+  .arrow-link:hover .arrow-left {
+    transform: translateX(-3px);
+  }
+
+  /* The logo mark's triangle turns a quarter on hover. Put .logo-link on the
+     link around assets/logos/ag-mark.svg inlined, whose triangle path has
+     class="logo-triangle". */
+  .logo-triangle {
+    transform-origin: 26.78px 24.14px;
+    transition: transform 280ms var(--ease-smooth);
+  }
+
+  .logo-link:hover .logo-triangle {
+    transform: rotate(90deg);
+  }
+
+  /* Loading placeholder from Sparks Effect: a placeholder block with a
+     highlight sweeping across. Still, with no highlight, under reduced motion. */
+  .skeleton {
+    background-color: var(--color-placeholder);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 45%) 50%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 50% 100%;
+    animation: a-theme-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+      background-image: none;
+    }
+  }
+}
+
+@keyframes a-theme-skeleton-shimmer {
+  from {
+    background-position: -100% 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}

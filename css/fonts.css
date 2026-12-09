@@ -1,0 +1,6 @@
+/* Self-hosted Inter and Open Sans (both SIL Open Font License 1.1) from
+   Fontsource, so no page asks Google Fonts for them. Import once, before
+   theme.css. An app that loads the fonts another way can skip this file: the
+   font stacks also name "Inter" and "Open Sans". */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/open-sans";

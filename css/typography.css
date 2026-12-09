@@ -1,0 +1,106 @@
+/* Text roles: one per purpose, each built from the `text` step of the same
+   name in src/tokens.ts. A role sets the whole type recipe except colour, which
+   stays a separate utility so hover:, aria-pressed: and disabled: variants keep
+   working on it. For an error, add text-error; for a caption, add italic.
+
+   Headings, labels and buttons use the display face (Inter); reading text uses
+   the body face (Open Sans).
+
+   Replaced roles: t-h2 is t-heading; t-h3, t-card-title are t-title;
+   t-wordmark is t-subhead; t-field, t-meta, t-note, t-error are t-small;
+   t-eyebrow, t-tag are t-label. On andrewcgraves.com, .t-header is t-display,
+   .t-caption is t-small italic, .t-microlabel is t-label, .t-btn is t-action. */
+@source inline("t-{display,heading,title,subhead,lead,body,small,label,action}");
+
+@utility t-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: var(--text-display--font-weight);
+  letter-spacing: var(--text-display--letter-spacing);
+  text-transform: none;
+  font-style: normal;
+}
+
+@utility t-heading {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  font-weight: var(--text-heading--font-weight);
+  letter-spacing: var(--text-heading--letter-spacing);
+  text-transform: none;
+  font-style: normal;
+}
+
+@utility t-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: var(--text-title--font-weight);
+  letter-spacing: var(--text-title--letter-spacing);
+  text-transform: none;
+  font-style: normal;
+}
+
+@utility t-subhead {
+  font-family: var(--font-display);
+  font-size: var(--text-subhead);
+  line-height: var(--text-subhead--line-height);
+  font-weight: var(--text-subhead--font-weight);
+  letter-spacing: var(--text-subhead--letter-spacing);
+  text-transform: none;
+  font-style: normal;
+}
+
+@utility t-lead {
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+  letter-spacing: normal;
+  text-transform: none;
+  font-style: normal;
+}
+
+@utility t-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--text-body--font-weight);
+  letter-spacing: normal;
+  text-transform: none;
+  font-style: normal;
+}
+
+@utility t-small {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  font-weight: var(--text-small--font-weight);
+  letter-spacing: normal;
+  text-transform: none;
+  font-style: normal;
+}
+
+@utility t-label {
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: var(--text-label--font-weight);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+@utility t-action {
+  font-family: var(--font-display);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  letter-spacing: var(--text-action--letter-spacing);
+  text-transform: uppercase;
+  font-style: normal;
+}

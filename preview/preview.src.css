@@ -1,0 +1,7 @@
+/* The preview page's stylesheet, built the way an app builds the theme. */
+@import "tailwindcss" source(none);
+@source "./index.html";
+@import "../dist/fonts.css";
+@import "../dist/theme.css";
+@import "../dist/base.css";
+@import "../dist/components.css";
