@@ -4,7 +4,8 @@
    working on it. For an error, add text-error; for a caption, add italic.
 
    Headings, labels and buttons use the display face (Inter); reading text uses
-   the body face (Open Sans).
+   the body face (Open Sans). Labels and buttons are sentence case at 12 and
+   13px medium: nothing in the theme is uppercased.
 
    Replaced roles: t-h2 is t-heading; t-h3, t-card-title are t-title;
    t-wordmark is t-subhead; t-field, t-meta, t-note, t-error are t-small;
@@ -90,8 +91,8 @@
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   font-weight: var(--text-label--font-weight);
-  letter-spacing: var(--text-label--letter-spacing);
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   font-style: normal;
 }
 
@@ -100,7 +101,7 @@
   font-size: var(--text-action);
   line-height: var(--text-action--line-height);
   font-weight: var(--text-action--font-weight);
-  letter-spacing: var(--text-action--letter-spacing);
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   font-style: normal;
 }

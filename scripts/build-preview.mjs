@@ -45,7 +45,7 @@ const roles = [
   ["t-title", "Card, row or sub-section title"],
   ["t-subhead", "Small bold heading or an app's name"],
   ["t-lead", "An intro paragraph that sets up the page in a sentence or two."],
-  ["t-body", "Body copy for everything else. It reads at 16px with generous leading."],
+  ["t-body", "Body copy for everything else, set a touch smaller than the old 16px."],
   ["t-small", "Small text: typed values, dates, notes and errors"],
   ["t-label", "Label, eyebrow or tag"],
   ["t-action", "Button text"],
@@ -61,38 +61,105 @@ const type = roles
   .join("");
 
 const buttons = `
-<div class="flex flex-wrap items-center gap-4">
-  <button class="${recipes.PRIMARY_BUTTON_CLASS}">Primary</button>
-  <button class="${recipes.PRIMARY_BUTTON_CLASS}" disabled>Disabled</button>
-  <button class="${recipes.SECONDARY_BUTTON_CLASS}">Secondary</button>
-  <button class="${recipes.TOGGLE_BUTTON_CLASS}" aria-pressed="false">Toggle off</button>
-  <button class="${recipes.TOGGLE_BUTTON_CLASS}" aria-pressed="true">Toggle on</button>
+<div class="flex flex-wrap items-center gap-3">
+  <button class="${recipes.PRIMARY_BUTTON_CLASS}">Create webhook</button>
+  <button class="${recipes.SECONDARY_BUTTON_CLASS}">Cancel</button>
+  <button class="${recipes.GHOST_BUTTON_CLASS}">Skip</button>
+  <button class="${recipes.TOGGLE_BUTTON_CLASS}" aria-pressed="true">Selected</button>
+  <button class="${recipes.TOGGLE_BUTTON_CLASS}" aria-pressed="false">Not selected</button>
   <button class="${recipes.DESTRUCTIVE_BUTTON_CLASS}">Delete</button>
+  <button class="${recipes.PRIMARY_BUTTON_CLASS}" disabled>Disabled</button>
 </div>
-<div class="flex flex-wrap items-center gap-4">
+<div class="flex flex-wrap items-center gap-6">
+  <div class="${recipes.SEGMENTED_CLASS}" role="group" aria-label="View">
+    <button class="${recipes.SEGMENT_CLASS}" aria-pressed="true">Upcoming</button>
+    <button class="${recipes.SEGMENT_CLASS}" aria-pressed="false">Past</button>
+    <button class="${recipes.SEGMENT_CLASS}" aria-pressed="false">All</button>
+  </div>
   <span class="rounded-field border px-3 py-1.5 t-small ${recipes.SELECTED_CHOICE_CLASS}">Selected choice</span>
 </div>`;
 
 const fields = `
-<div class="grid max-w-xl grid-cols-2 gap-6">
+<div class="grid max-w-3xl grid-cols-3 gap-6">
   <label class="${recipes.FIELD_LABEL_CLASS}">Station
     <input class="${recipes.FIELD_INPUT_CLASS}" value="Union Station" />
+  </label>
+  <label class="${recipes.FIELD_LABEL_CLASS}">Webhook URL
+    <input class="${recipes.FIELD_INPUT_CLASS}" value="https://example.com/hook" />
   </label>
   <label class="${recipes.FIELD_LABEL_CLASS}">Minutes
     <input class="${recipes.FIELD_INPUT_CLASS}" placeholder="30" />
   </label>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+  <label class="t-small inline-flex items-center gap-2 text-ink"><input type="checkbox" class="${recipes.CHECKBOX_CLASS}" checked /> Agenda changes</label>
+  <label class="t-small inline-flex items-center gap-2 text-ink"><input type="checkbox" class="${recipes.CHECKBOX_CLASS}" /> Transcripts</label>
 </div>`;
 
 const links = `
 <div class="flex flex-col gap-4">
   <div class="flex gap-6">
-    <a href="#links" class="${recipes.ACTION_LINK_CLASS}">Action link</a>
-    <a href="#links" class="${recipes.ACTION_LINK_CLASS}">Another</a>
+    <a href="#links" class="arrow-link ${recipes.ACTION_LINK_CLASS}">View agency <span class="arrow-right">${svg("icons/arrow-right.svg")}</span></a>
+    <a href="#links" class="arrow-link ${recipes.ACTION_LINK_CLASS}"><span class="arrow-left">${svg("icons/arrow-left.svg")}</span> All agencies</a>
   </div>
-  <p class="t-body text-ink-muted">Body text with an <a href="#links" class="${recipes.INLINE_LINK_CLASS}">inline link</a> in it.</p>
+  <p class="t-body text-ink">Body text with an <a href="#links" class="${recipes.INLINE_LINK_CLASS}">inline link</a> in it.</p>
   <div class="grid max-w-xl grid-cols-2 gap-4">
     <a href="#links" class="${recipes.LIST_CARD_LINK_CLASS}"><span class="t-subhead">List card link</span><span class="t-small text-ink-muted">A detail line</span></a>
     <div class="${recipes.LIST_CARD_FRAME_CLASS}"><span class="t-subhead">List card frame</span><span class="t-small text-ink-muted">Not a link</span></div>
+  </div>
+</div>`;
+
+const navigation = `
+<div class="flex flex-col gap-6">
+  <nav class="${recipes.TAB_LIST_CLASS}" aria-label="Example">
+    <a href="#navigation" class="${recipes.TAB_CLASS}" aria-current="page">Agencies</a>
+    <a href="#navigation" class="${recipes.TAB_CLASS}">Meetings</a>
+    <a href="#navigation" class="${recipes.TAB_CLASS}">Dashboard</a>
+  </nav>
+  <div class="${recipes.TAB_LIST_CLASS}" role="tablist" aria-label="Example tabs">
+    <button class="${recipes.TAB_CLASS}" role="tab" aria-selected="true">Agenda</button>
+    <button class="${recipes.TAB_CLASS}" role="tab" aria-selected="false">Transcript</button>
+    <button class="${recipes.TAB_CLASS}" role="tab" aria-selected="false">Summary</button>
+  </div>
+</div>`;
+
+const status = `
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center gap-3">
+    <span class="${recipes.BADGE_SCHEDULED_CLASS}">Scheduled</span>
+    <span class="${recipes.BADGE_HELD_CLASS}">Held</span>
+    <span class="${recipes.BADGE_CANCELLED_CLASS}">Cancelled</span>
+    <span class="${recipes.BADGE_CLASS}">12 items</span>
+  </div>
+  <div class="${recipes.CARD_CLASS} max-w-2xl overflow-hidden">
+    ${[
+      [
+        "Thu",
+        "10:00 AM",
+        "Board of Directors",
+        "Regular meeting · 12 items",
+        "SCHEDULED",
+        "Scheduled",
+      ],
+      [
+        "Mon",
+        "2:00 PM",
+        "Operations and Safety Committee",
+        "Committee · transcript ready",
+        "HELD",
+        "Held",
+      ],
+      ["Wed", "10:00 AM", "Board of Directors", "Special meeting", "CANCELLED", "Cancelled"],
+    ]
+      .map(
+        ([day, time, title, detail, state, word]) => `
+    <a href="#status" class="grid grid-cols-[6rem_1fr_auto] items-center gap-4 border-b border-border px-5 py-3.5 last:border-b-0 hover:bg-surface">
+      <span class="flex flex-col font-mono text-xs"><span class="text-ink">${day}</span><span class="text-ink-muted">${time}</span></span>
+      <span class="flex min-w-0 flex-col"><span class="t-subhead text-ink">${title}</span><span class="t-small text-ink-muted">${detail}</span></span>
+      <span class="${recipes[`BADGE_${state}_CLASS`]}">${word}</span>
+    </a>`
+      )
+      .join("")}
   </div>
 </div>`;
 
@@ -165,13 +232,15 @@ const html = `<!doctype html>
   <header class="flex flex-col gap-3 pb-10">
     <span class="t-label text-ink-muted">a-theme</span>
     <h1 class="t-display text-ink-true">Theme preview</h1>
-    <p class="t-lead text-ink-muted">Every token, text role, recipe, component class and asset in the library, drawn with the built CSS.</p>
+    <p class="t-lead text-ink-muted">Hairline, light only. Every token, text role, recipe, component class and asset in the library, drawn with the built CSS.</p>
   </header>
   ${section("colors", "Colors", `<div class="grid grid-cols-6 gap-6">${colours}</div>`)}
   ${section("type", "Text roles", `<div class="flex flex-col gap-5">${type}</div>`)}
   ${section("buttons", "Buttons", buttons)}
   ${section("fields", "Fields", fields)}
   ${section("links", "Links and list cards", links)}
+  ${section("navigation", "Tabs and navigation", navigation)}
+  ${section("status", "Status badges and cards", status)}
   ${section("components", "Component classes", components)}
   ${section("icons", "Icons", `<div class="flex flex-wrap gap-10">${icons}</div>`)}
   ${section("logos", "Logos", logos)}

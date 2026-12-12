@@ -3,37 +3,48 @@
  * dist/theme.css (Tailwind 4), dist/tokens.css (plain CSS variables) and
  * dist/tokens.json. Change a value here, rebuild, and commit dist with it.
  *
- * Values come from andrewcgraves.com (styles/globals.css) as the foundation,
- * with the additions Sparks Effect made in website/src/theme.css.
+ * The look is Hairline (v0.2.0): andrewcgraves.com's ink, white, coral, Inter
+ * and Open Sans, with grey fills traded for 1px lines, 32px controls and
+ * sentence-case labels and buttons. Light only. Sparks Effect's additions
+ * (type roles, error and faint ink, shadows, recipes) carry over.
  */
 export const color = {
   // Ink: text and solid fills, darkest to lightest.
-  ink: "#121212",
+  ink: "#111113",
   "ink-true": "#000000",
-  "ink-muted": "#4a4a4f",
-  // Decorative only (disabled marks, hairlines): 2:1 on white, too light for text.
-  "ink-faint": "#b8b8be",
-  // Surfaces and lines.
+  "ink-muted": "#5b5b63",
+  // Placeholders, disabled text and decorative marks only: 2.6:1 on white,
+  // too light for text anyone has to read.
+  "ink-faint": "#a1a1aa",
+  // Grounds and lines. Hairline trades grey fills for 1px lines: `border`
+  // separates, `border-strong` outlines a control.
   white: "#ffffff",
-  surface: "#f4f4f5",
-  border: "#e5e5e5",
+  surface: "#fafafa",
+  border: "#ececee",
+  "border-strong": "#dcdce0",
   placeholder: "#d9d9d9",
-  // Brand. Coral on white is 3.4:1: fine for focus rings, rules, icons and
-  // fills under ink text, too low for body-size coral text or white on coral.
+  // Brand. Coral on white is 3.4:1: fine for focus rings, rules, icons,
+  // underlines and fills under ink text, too low for body-size coral text or
+  // white on coral.
   coral: "#e1665b",
   apricot: "#ef9261",
   slate: "#1e293b",
-  // Status.
-  error: "#c2453b",
+  // Status. The only status colour: meeting states and the like use ink,
+  // grey and coral (see the badge recipes), never colours of their own.
+  error: "#b8473d",
 };
 /** Semantic aliases. In CSS these point at the colour variable, not a copy of it. */
 export const colorAlias = {
+  primary: "ink",
   focus: "coral",
   accent: "coral",
 };
 export const font = {
   display: `"Inter Variable", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif`,
   body: `"Open Sans Variable", "Open Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif`,
+  // Dates, times, ids and counts. The system's monospace, not a self-hosted
+  // face: the text roles never use it, only `font-mono` on data.
+  mono: `ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`,
 };
 /**
  * Tailwind 4 type scale, one step per purpose: each becomes `text-<name>` with
@@ -43,24 +54,24 @@ export const font = {
  */
 export const text = {
   display: {
-    size: "clamp(36px, 6vw, 64px)",
+    size: "clamp(36px, 5vw, 56px)",
     lineHeight: "1",
-    letterSpacing: "-0.02em",
-    fontWeight: "700",
+    letterSpacing: "-0.035em",
+    fontWeight: "600",
   },
-  heading: { size: "28px", lineHeight: "1.15", letterSpacing: "-0.01em", fontWeight: "700" },
-  title: { size: "20px", lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" },
-  subhead: { size: "16px", lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "700" },
-  lead: { size: "clamp(18px, 1.6vw, 21px)", lineHeight: "1.6", fontWeight: "400" },
-  body: { size: "16px", lineHeight: "1.65", fontWeight: "400" },
-  small: { size: "14px", lineHeight: "1.5", fontWeight: "400" },
-  label: { size: "12px", lineHeight: "1.5", letterSpacing: "0.08em", fontWeight: "600" },
-  action: { size: "13px", lineHeight: "1.5", letterSpacing: "0.06em", fontWeight: "700" },
+  heading: { size: "24px", lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" },
+  title: { size: "16px", lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" },
+  subhead: { size: "14px", lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "600" },
+  lead: { size: "18px", lineHeight: "1.55", fontWeight: "400" },
+  body: { size: "15px", lineHeight: "1.6", fontWeight: "400" },
+  small: { size: "13px", lineHeight: "1.5", fontWeight: "400" },
+  label: { size: "12px", lineHeight: "1.5", fontWeight: "500" },
+  action: { size: "13px", lineHeight: "1.5", fontWeight: "500" },
 };
 export const radius = {
-  field: "0.25rem",
+  field: "0.375rem",
   box: "0.5rem",
-  card: "0.75rem",
+  card: "0.625rem",
   selector: "1rem",
   pill: "9999px",
 };

@@ -1,0 +1,37 @@
+# Changelog
+
+## 0.2.0: Hairline
+
+The look moves to Hairline, light only. Apps on `v0.1.0` keep the old look until they bump.
+
+### Changed
+
+- **Colours.** Ink `#121212` → `#111113`, ink muted `#4a4a4f` → `#5b5b63`, ink faint `#b8b8be` →
+  `#a1a1aa`, surface `#f4f4f5` → `#fafafa`, border `#e5e5e5` → `#ececee`, error `#c2453b` →
+  `#b8473d`. Coral, apricot, slate and white are unchanged.
+- **Type.** Labels (`t-label`) and button text (`t-action`) are sentence case at 12 and 13px
+  medium, no longer uppercase and tracked. Display 64 → 56px, heading 28 → 24px, title 20 → 16px,
+  subhead 16 → 14px, body 16 → 15px, small 14 → 13px, lead 18–21 → 18px. Headings are semibold
+  (600) rather than bold (700).
+- **Radii.** Field 4 → 6px, card 12 → 10px.
+- **Buttons and fields** are 32px tall with 1px lines. Secondary and destructive buttons are white
+  with a strong line; disabled controls are a surface fill with faint text rather than half
+  opacity. Fields show a coral border and faint coral ring on focus.
+- **Links.** Inline links are ink with a coral underline. Action links no longer underline on
+  hover. List cards are white with a hairline; a list card frame is dashed.
+- **Selected and pressed** states use an 8% coral tint (was 10%).
+- **base.css** sets body text at the body step (15px) and keeps the root at 16px.
+
+### Added
+
+- Colours `border-strong` (`#dcdce0`) and the `primary` alias (ink).
+- Font `mono`: the system monospace, for dates, times and ids through `font-mono`.
+- Recipes `GHOST_BUTTON_CLASS`, `SEGMENTED_CLASS`, `SEGMENT_CLASS`, `TAB_LIST_CLASS`, `TAB_CLASS`,
+  `BADGE_CLASS`, `BADGE_SCHEDULED_CLASS`, `BADGE_HELD_CLASS`, `BADGE_CANCELLED_CLASS`,
+  `CHECKBOX_CLASS` and `CARD_CLASS`.
+- A test that recipes use only theme colours, so status never gets a colour of its own.
+- `docs/graphite.md`: the dark direction, as a reference only.
+
+## 0.1.0
+
+The first shared theme, from andrewcgraves.com with Sparks Effect's additions.

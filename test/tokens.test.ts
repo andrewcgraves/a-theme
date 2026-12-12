@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { color, colorValue, cssVar, readColor } from "../src/index.js";
+import { color, colorAlias, colorValue, cssVar, readColor } from "../src/index.js";
 import * as recipes from "../src/recipes.js";
 
 function luminance(hex: string): number {
@@ -27,6 +27,14 @@ describe("colour contrast on white (WCAG 2.1)", () => {
     expect(contrast(color["ink-muted"], color.surface)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it("white text on the error fill is readable (hover on a destructive button)", () => {
+    expect(contrast(color.white, color.error)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("the primary fill is ink", () => {
+    expect(colorValue("primary")).toBe(color.ink);
+  });
+
   it("coral is enough for focus rings, rules and icons (3:1) but not for text", () => {
     const ratio = contrast(color.coral, color.white);
     expect(ratio).toBeGreaterThanOrEqual(3);
@@ -46,6 +54,23 @@ describe("recipes", () => {
 
   it("never turn text coral", () => {
     for (const s of strings) expect(s).not.toMatch(/(^|\s|:)text-coral\b/);
+  });
+
+  // Status and state stay in the theme's own colours: no colour of their own
+  // for scheduled, held or anything else.
+  it("use only theme colours", () => {
+    const themeColours = [...Object.keys(color), ...Object.keys(colorAlias)];
+    const notColours = /^(\d+|none|transparent|current|dashed|solid|dotted)$/;
+    const colourUtility =
+      /^(?:bg|text|border|ring|inset-ring|outline|decoration|accent|fill|stroke)-(.+?)(?:\/\d+)?$/;
+    for (const s of strings) {
+      for (const cls of s.split(/\s+/)) {
+        const utility = cls.split(":").at(-1) ?? "";
+        const value = utility.match(colourUtility)?.[1];
+        if (!value || notColours.test(value) || value.startsWith("(")) continue;
+        expect(themeColours, `${cls} is not a theme colour`).toContain(value);
+      }
+    }
   });
 });
 

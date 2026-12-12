@@ -13,6 +13,8 @@ const sections = [
   "buttons",
   "fields",
   "links",
+  "navigation",
+  "status",
   "components",
   "icons",
   "logos",
@@ -40,7 +42,7 @@ for (const family of ["Inter Variable", "Open Sans Variable"]) {
 await page.screenshot({ path: join(shots, "overview.png"), fullPage: true });
 for (const id of sections) {
   // Show the field focus style, and the nav pill's current state is already on.
-  if (id === "fields") await page.focus("#fields input");
+  if (id === "fields") await page.focus("#fields label:nth-child(2) input");
   else await page.locator("body").click({ position: { x: 1, y: 1 } });
   await page.locator(`#${id}`).screenshot({ path: join(shots, `${id}.png`) });
 }

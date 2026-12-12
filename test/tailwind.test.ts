@@ -22,7 +22,9 @@ describe("dist/theme.css in a Tailwind 4 build", () => {
   it("emits every theme variable, used or not", () => {
     expect(css).toContain("--color-coral: #e1665b");
     expect(css).toContain("--color-focus: var(--color-coral)");
-    expect(css).toContain("--radius-field: 0.25rem");
+    expect(css).toContain("--color-border-strong: #dcdce0");
+    expect(css).toContain("--color-primary: var(--color-ink)");
+    expect(css).toContain("--radius-field: 0.375rem");
     expect(css).toContain("--page-gutter: clamp(16px, 7vw, 88px)");
   });
 
@@ -33,7 +35,9 @@ describe("dist/theme.css in a Tailwind 4 build", () => {
   });
 
   it("generates the classes the recipes use, from inside the package", () => {
-    expect(css).toContain(".bg-coral\\/10");
+    expect(css).toContain(".bg-coral\\/8");
+    expect(css).toContain(".border-border-strong");
+    expect(css).toContain(".line-through");
     expect(css).toContain(".pointer-coarse\\:min-h-11");
     expect(css).toContain(".t-action {");
     expect(css).toContain(".rounded-\\(--radius-field\\)");
