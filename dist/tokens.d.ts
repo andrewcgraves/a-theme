@@ -91,16 +91,18 @@ export declare const text: {
     readonly fontWeight: "500";
   };
 };
+/** Three corners: controls, cards and panels, and fully round pills and dots. */
 export declare const radius: {
   readonly field: "0.375rem";
-  readonly box: "0.5rem";
   readonly card: "0.625rem";
-  readonly selector: "1rem";
   readonly pill: "9999px";
 };
+/**
+ * Hairline draws edges with 1px lines, not shadows. The one shadow is for
+ * what floats above the page, such as menus and popovers.
+ */
 export declare const shadow: {
   readonly panel: "0 1px 4px rgb(0 0 0 / 20%)";
-  readonly bar: "0 -4px 12px rgb(0 0 0 / 6%)";
 };
 export declare const ease: {
   readonly smooth: "cubic-bezier(0.2, 0.8, 0.2, 1)";
@@ -194,14 +196,11 @@ export declare const tokens: {
   };
   readonly radius: {
     readonly field: "0.375rem";
-    readonly box: "0.5rem";
     readonly card: "0.625rem";
-    readonly selector: "1rem";
     readonly pill: "9999px";
   };
   readonly shadow: {
     readonly panel: "0 1px 4px rgb(0 0 0 / 20%)";
-    readonly bar: "0 -4px 12px rgb(0 0 0 / 6%)";
   };
   readonly ease: {
     readonly smooth: "cubic-bezier(0.2, 0.8, 0.2, 1)";

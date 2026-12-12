@@ -13,7 +13,6 @@ The look moves to Hairline, light only. Apps on `v0.1.0` keep the old look until
   medium, no longer uppercase and tracked. Display 64 → 56px, heading 28 → 24px, title 20 → 16px,
   subhead 16 → 14px, body 16 → 15px, small 14 → 13px, lead 18–21 → 18px. Headings are semibold
   (600) rather than bold (700).
-- **Radii.** Field 4 → 6px, card 12 → 10px.
 - **Buttons and fields** are 32px tall with 1px lines. Secondary and destructive buttons are white
   with a strong line; disabled controls are a surface fill with faint text rather than half
   opacity. Fields show a coral border and faint coral ring on focus.
@@ -21,6 +20,10 @@ The look moves to Hairline, light only. Apps on `v0.1.0` keep the old look until
   hover. List cards are white with a hairline; a list card frame is dashed.
 - **Selected and pressed** states use an 8% coral tint (was 10%).
 - **Removed `SELECTED_CHOICE_CLASS`.** It duplicated the pressed toggle button. Use `TOGGLE_BUTTON_CLASS`, or `PRESSED_CHOICE_CLASS` with `aria-pressed` on another control.
+- **Radii and shadows.** Three radii instead of five: `field` (4 → 6px) for controls, `card` (12 → 10px) for
+  cards, panels and the segmented track, and `pill`. `box` (8px) and `selector` (16px) are removed;
+  `.nav-pill` now uses `card`. One shadow, `panel`, for menus and popovers; `bar` is removed, so an
+  app that needs it keeps it as its own token.
 - **`.arrow-link`** now lines its arrow up with the text on its own, without needing a flex class from the app.
 - **base.css** sets body text at the body step (15px) and keeps the root at 16px.
 

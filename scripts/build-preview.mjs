@@ -30,7 +30,7 @@ const colours = Object.entries(tokens.color)
   .map(
     ([name, value]) => `
   <figure class="flex flex-col gap-2">
-    <div class="h-16 w-full rounded-box border border-border" style="background: var(--color-${name})"></div>
+    <div class="h-16 w-full rounded-field border border-border" style="background: var(--color-${name})"></div>
     <figcaption class="flex flex-col">
       <span class="t-subhead text-ink">${name}</span>
       <span class="t-small text-ink-muted">${value}</span>
@@ -212,7 +212,7 @@ const shape = `
   ${Object.keys(tokens.shadow)
     .map(
       (s) =>
-        `<figure class="flex flex-col gap-2"><div class="size-20 rounded-box bg-white shadow-${s}"></div><figcaption class="t-small text-ink-muted">shadow-${s}</figcaption></figure>`
+        `<figure class="flex flex-col gap-2"><div class="size-20 rounded-card bg-white shadow-${s}"></div><figcaption class="t-small text-ink-muted">shadow-${s}</figcaption></figure>`
     )
     .join("")}
 </div>`;

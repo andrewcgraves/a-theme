@@ -36,7 +36,7 @@ export declare const DESTRUCTIVE_BUTTON_CLASS =
   "t-action inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-(--radius-field) border px-3.5 transition-colors duration-200 ease-(--ease-smooth) disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-ink-faint border-border-strong bg-transparent text-error hover:border-error hover:bg-error hover:text-white";
 /** The track around a few views that exclude each other: Upcoming, Past, All. */
 export declare const SEGMENTED_CLASS =
-  "inline-flex gap-0.5 rounded-(--radius-box) border border-border bg-surface p-0.5";
+  "inline-flex gap-0.5 rounded-(--radius-card) border border-border bg-surface p-0.5";
 /**
  * One option in the track. Mark the chosen one with aria-pressed="true", or
  * aria-selected="true" when the track is a tablist.

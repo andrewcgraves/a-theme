@@ -83,17 +83,19 @@ export const text = {
   action: { size: "13px", lineHeight: "1.5", fontWeight: "500" },
 } as const satisfies Record<string, TextStep>;
 
+/** Three corners: controls, cards and panels, and fully round pills and dots. */
 export const radius = {
   field: "0.375rem",
-  box: "0.5rem",
   card: "0.625rem",
-  selector: "1rem",
   pill: "9999px",
 } as const;
 
+/**
+ * Hairline draws edges with 1px lines, not shadows. The one shadow is for
+ * what floats above the page, such as menus and popovers.
+ */
 export const shadow = {
   panel: "0 1px 4px rgb(0 0 0 / 20%)",
-  bar: "0 -4px 12px rgb(0 0 0 / 6%)",
 } as const;
 
 export const ease = {

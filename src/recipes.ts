@@ -46,7 +46,7 @@ export const DESTRUCTIVE_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-border-stro
 
 /** The track around a few views that exclude each other: Upcoming, Past, All. */
 export const SEGMENTED_CLASS =
-  "inline-flex gap-0.5 rounded-(--radius-box) border border-border bg-surface p-0.5";
+  "inline-flex gap-0.5 rounded-(--radius-card) border border-border bg-surface p-0.5";
 
 /**
  * One option in the track. Mark the chosen one with aria-pressed="true", or

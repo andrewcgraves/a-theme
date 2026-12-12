@@ -9,7 +9,7 @@
     place-content: center;
     height: 100%;
     padding-inline: 0;
-    border-radius: var(--radius-box);
+    border-radius: var(--radius-card);
     color: var(--color-ink);
     transition:
       background 200ms ease-in-out,
