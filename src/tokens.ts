@@ -12,26 +12,22 @@
 export const color = {
   // Ink: text and solid fills, darkest to lightest.
   ink: "#111113",
-  "ink-true": "#000000",
   "ink-muted": "#5b5b63",
   // Placeholders, disabled text and decorative marks only: 2.6:1 on white,
   // too light for text anyone has to read.
   "ink-faint": "#a1a1aa",
 
-  // Grounds and lines. Hairline trades grey fills for 1px lines: `border`
-  // separates, `border-strong` outlines a control.
+  // Grounds and lines. Hairline trades grey fills for 1px lines, and one line
+  // colour does every job: dividers, cards, control outlines and loading
+  // blocks.
   white: "#ffffff",
   surface: "#fafafa",
-  border: "#ececee",
-  "border-strong": "#dcdce0",
-  placeholder: "#d9d9d9",
+  border: "#e4e4e7",
 
   // Brand. Coral on white is 3.4:1: fine for focus rings, rules, icons,
   // underlines and fills under ink text, too low for body-size coral text or
   // white on coral.
   coral: "#e1665b",
-  apricot: "#ef9261",
-  slate: "#1e293b",
 
   // Status. The only status colour: meeting states and the like use ink,
   // grey and coral (see the badge recipes), never colours of their own.
@@ -41,8 +37,6 @@ export const color = {
 /** Semantic aliases. In CSS these point at the colour variable, not a copy of it. */
 export const colorAlias = {
   primary: "ink",
-  focus: "coral",
-  accent: "coral",
 } as const satisfies Record<string, keyof typeof color>;
 
 export const font = {

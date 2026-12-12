@@ -6,15 +6,19 @@ The look moves to Hairline, light only. Apps on `v0.1.0` keep the old look until
 
 ### Changed
 
-- **Colours.** Ink `#121212` → `#111113`, ink muted `#4a4a4f` → `#5b5b63`, ink faint `#b8b8be` →
-  `#a1a1aa`, surface `#f4f4f5` → `#fafafa`, border `#e5e5e5` → `#ececee`, error `#c2453b` →
-  `#b8473d`. Coral, apricot, slate and white are unchanged.
+- **Colours.** Eight colours instead of thirteen: ink, ink muted, ink faint, white, surface,
+  border, coral and error, plus the `primary` alias (ink). Ink `#121212` → `#111113`, ink muted
+  `#4a4a4f` → `#5b5b63`, ink faint `#b8b8be` → `#a1a1aa`, surface `#f4f4f5` → `#fafafa`, border
+  `#e5e5e5` → `#e4e4e7`, error `#c2453b` → `#b8473d`. Coral and white are unchanged.
+- **Removed colours.** `ink-true` (use `ink`), `placeholder` (the skeleton now uses `border`),
+  `apricot` and `slate` (nothing in the theme used them; an app that does keeps them as its own
+  tokens), and the `focus` and `accent` aliases (both were coral; use `coral`).
 - **Type.** Labels (`t-label`) and button text (`t-action`) are sentence case at 12 and 13px
   medium, no longer uppercase and tracked. Display 64 → 56px, heading 28 → 24px, title 20 → 16px,
   subhead 16 → 14px, body 16 → 15px, small 14 → 13px, lead 18–21 → 18px. Headings are semibold
   (600) rather than bold (700).
 - **Buttons and fields** are 32px tall with 1px lines. Secondary and destructive buttons are white
-  with a strong line; disabled controls are a surface fill with faint text rather than half
+  with a line; disabled controls are a surface fill with faint text rather than half
   opacity. Fields show a coral border and faint coral ring on focus.
 - **Links.** Inline links are ink with a coral underline. Action links no longer underline on
   hover. List cards are white with a hairline; a list card frame is dashed.
@@ -29,7 +33,7 @@ The look moves to Hairline, light only. Apps on `v0.1.0` keep the old look until
 
 ### Added
 
-- Colours `border-strong` (`#dcdce0`) and the `primary` alias (ink).
+- The `primary` colour alias (ink).
 - Font `mono`: the system monospace, for dates, times and ids through `font-mono`.
 - Recipes `GHOST_BUTTON_CLASS`, `TEXT_BUTTON_CLASS`, `SEGMENTED_CLASS`, `SEGMENT_CLASS`, `TAB_LIST_CLASS`, `TAB_CLASS`,
   `BADGE_CLASS`, `BADGE_SCHEDULED_CLASS`, `BADGE_HELD_CLASS`, `BADGE_CANCELLED_CLASS`,

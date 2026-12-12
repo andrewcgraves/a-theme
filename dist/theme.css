@@ -5,21 +5,14 @@
 
 @theme static {
   --color-ink: #111113;
-  --color-ink-true: #000000;
   --color-ink-muted: #5b5b63;
   --color-ink-faint: #a1a1aa;
   --color-white: #ffffff;
   --color-surface: #fafafa;
-  --color-border: #ececee;
-  --color-border-strong: #dcdce0;
-  --color-placeholder: #d9d9d9;
+  --color-border: #e4e4e7;
   --color-coral: #e1665b;
-  --color-apricot: #ef9261;
-  --color-slate: #1e293b;
   --color-error: #b8473d;
   --color-primary: var(--color-ink);
-  --color-focus: var(--color-coral);
-  --color-accent: var(--color-coral);
 
   --font-display:
     "Inter Variable", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;

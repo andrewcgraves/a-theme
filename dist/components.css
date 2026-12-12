@@ -20,7 +20,7 @@
   .nav-pill:hover,
   .nav-pill[data-active="true"],
   .nav-pill[aria-current="page"] {
-    background: var(--color-ink-true);
+    background: var(--color-ink);
     padding-inline: 1rem;
     color: var(--color-white);
   }
@@ -62,7 +62,7 @@
   /* Loading placeholder from Sparks Effect: a placeholder block with a
      highlight sweeping across. Still, with no highlight, under reduced motion. */
   .skeleton {
-    background-color: var(--color-placeholder);
+    background-color: var(--color-border);
     background-image: linear-gradient(
       90deg,
       transparent 0%,

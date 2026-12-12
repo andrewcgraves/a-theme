@@ -16,12 +16,9 @@ function contrast(a: string, b: string): number {
 }
 
 describe("colour contrast on white (WCAG 2.1)", () => {
-  it.each(["ink", "ink-true", "ink-muted", "error", "slate"] as const)(
-    "%s is readable as body text (4.5:1)",
-    (name) => {
-      expect(contrast(color[name], color.white)).toBeGreaterThanOrEqual(4.5);
-    }
-  );
+  it.each(["ink", "ink-muted", "error"] as const)("%s is readable as body text (4.5:1)", (name) => {
+    expect(contrast(color[name], color.white)).toBeGreaterThanOrEqual(4.5);
+  });
 
   it("ink-muted stays readable on the surface grey", () => {
     expect(contrast(color["ink-muted"], color.surface)).toBeGreaterThanOrEqual(4.5);
@@ -80,7 +77,7 @@ describe("runtime helpers", () => {
   });
 
   it("colorValue resolves aliases to the colour they point at", () => {
-    expect(colorValue("focus")).toBe(color.coral);
+    expect(colorValue("primary")).toBe(color.ink);
   });
 
   it("readColor falls back to the library value outside a browser", () => {

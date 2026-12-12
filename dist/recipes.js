@@ -24,8 +24,8 @@ export const PRESSED_CHOICE_CLASS =
   "aria-pressed:border-coral aria-pressed:bg-coral/8 aria-pressed:text-ink";
 /** The one main action on a screen: solid ink. */
 export const PRIMARY_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-primary bg-primary text-white hover:border-ink-muted hover:bg-ink-muted`;
-/** Everything else: white with a strong line. */
-export const SECONDARY_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-border-strong bg-white text-ink hover:bg-surface`;
+/** Everything else: white with a line. */
+export const SECONDARY_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-border bg-white text-ink hover:bg-surface`;
 /** Quiet actions such as Skip: no line until hovered. */
 export const GHOST_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-transparent bg-transparent text-ink-muted hover:bg-surface hover:text-ink`;
 /**
@@ -38,7 +38,7 @@ export const TEXT_BUTTON_CLASS =
 /** A secondary button that stays pressed: set aria-pressed. */
 export const TOGGLE_BUTTON_CLASS = `${SECONDARY_BUTTON_CLASS} ${PRESSED_CHOICE_CLASS}`;
 /** Delete and other actions that can't be undone: error text, filled on hover. */
-export const DESTRUCTIVE_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-border-strong bg-transparent text-error hover:border-error hover:bg-error hover:text-white`;
+export const DESTRUCTIVE_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-border bg-transparent text-error hover:border-error hover:bg-error hover:text-white`;
 // Segmented toggle
 /** The track around a few views that exclude each other: Upcoming, Past, All. */
 export const SEGMENTED_CLASS =
@@ -48,7 +48,7 @@ export const SEGMENTED_CLASS =
  * aria-selected="true" when the track is a tablist.
  */
 export const SEGMENT_CLASS =
-  "t-action inline-flex h-6.5 cursor-pointer items-center rounded-(--radius-field) border border-transparent px-3 text-ink-muted transition-colors duration-200 ease-(--ease-smooth) hover:text-ink aria-pressed:border-border-strong aria-pressed:bg-white aria-pressed:text-ink aria-selected:border-border-strong aria-selected:bg-white aria-selected:text-ink";
+  "t-action inline-flex h-6.5 cursor-pointer items-center rounded-(--radius-field) border border-transparent px-3 text-ink-muted transition-colors duration-200 ease-(--ease-smooth) hover:text-ink aria-pressed:border-border aria-pressed:bg-white aria-pressed:text-ink aria-selected:border-border aria-selected:bg-white aria-selected:text-ink";
 // Tabs and navigation
 /** A row of tabs or nav links. */
 export const TAB_LIST_CLASS = "flex gap-1";
@@ -70,17 +70,17 @@ const BADGE_BASE_CLASS =
 const BADGE_DOT_CLASS =
   "before:block before:size-1.5 before:shrink-0 before:rounded-(--radius-pill) before:content-['']";
 /** Neutral badge with no dot, for counts and tags. */
-export const BADGE_CLASS = `${BADGE_BASE_CLASS} border-border-strong text-ink`;
+export const BADGE_CLASS = `${BADGE_BASE_CLASS} border-border text-ink`;
 /** Coming up: outline with a coral dot. */
-export const BADGE_SCHEDULED_CLASS = `${BADGE_BASE_CLASS} ${BADGE_DOT_CLASS} border-border-strong text-ink before:bg-coral`;
+export const BADGE_SCHEDULED_CLASS = `${BADGE_BASE_CLASS} ${BADGE_DOT_CLASS} border-border text-ink before:bg-coral`;
 /** Done: surface fill with a grey dot. */
 export const BADGE_HELD_CLASS = `${BADGE_BASE_CLASS} ${BADGE_DOT_CLASS} border-border bg-surface text-ink-muted before:bg-ink-muted`;
 /** Called off: dashed outline, hollow dot, struck-through word. */
-export const BADGE_CANCELLED_CLASS = `${BADGE_BASE_CLASS} ${BADGE_DOT_CLASS} border-dashed border-border-strong text-ink-muted line-through decoration-1 before:border before:border-ink-muted`;
+export const BADGE_CANCELLED_CLASS = `${BADGE_BASE_CLASS} ${BADGE_DOT_CLASS} border-dashed border-border text-ink-muted line-through decoration-1 before:border before:border-ink-muted`;
 // Fields
 export const FIELD_LABEL_CLASS = "t-label flex flex-col gap-1.5 text-ink-muted";
 export const FIELD_INPUT_CLASS =
-  "t-small h-8 rounded-(--radius-field) border border-border-strong bg-white px-2.5 text-ink placeholder:text-ink-faint focus-visible:border-coral focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-coral/8 disabled:cursor-not-allowed disabled:bg-surface disabled:text-ink-faint";
+  "t-small h-8 rounded-(--radius-field) border border-border bg-white px-2.5 text-ink placeholder:text-ink-faint focus-visible:border-coral focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-coral/8 disabled:cursor-not-allowed disabled:bg-surface disabled:text-ink-faint";
 /** A native checkbox or radio, filled with ink when checked. */
 export const CHECKBOX_CLASS = "size-4 cursor-pointer accent-ink";
 // Links
@@ -96,6 +96,6 @@ export const CARD_CLASS = "rounded-(--radius-card) border border-border bg-white
 const LIST_CARD_BASE_CLASS =
   "t-body flex flex-col gap-1 rounded-(--radius-card) border px-4 py-3.5 text-ink";
 /** A card that isn't a link: dashed, so it doesn't look clickable. */
-export const LIST_CARD_FRAME_CLASS = `${LIST_CARD_BASE_CLASS} border-dashed border-border-strong`;
+export const LIST_CARD_FRAME_CLASS = `${LIST_CARD_BASE_CLASS} border-dashed border-border`;
 /** A card that is a link: hairline, coral on hover. */
 export const LIST_CARD_LINK_CLASS = `${LIST_CARD_BASE_CLASS} border-border bg-white transition-colors duration-200 ease-(--ease-smooth) hover:border-coral`;

@@ -95,7 +95,7 @@ Sans; dates, times and ids use the system monospace through `font-mono`.
 | `t-label`   | Field labels, eyebrows, tags       | `t-eyebrow`, `t-tag`, site `.t-microlabel` |
 | `t-action`  | Button, nav and action-link text   | site `.t-btn`                              |
 
-Each role sets everything but colour, so pair it with a colour utility: `t-heading text-ink-true`.
+Each role sets everything but colour, so pair it with a colour utility: `t-heading text-ink`.
 A variant is a utility, not a new role: `t-small text-error` for an error, `t-small italic` for a
 caption. `test/typography.test.ts` fails if two roles end up looking the same.
 
@@ -165,7 +165,7 @@ daisyUI theme can point its colours at the shared tokens and keep its radii, whi
   name: "default-theme";
   default: true;
   --color-primary: var(--color-coral);
-  --color-secondary: var(--color-apricot);
+  --color-secondary: #ef9261; /* apricot, now kept in the site */
   /* radius and size lines as they are today */
 }
 ```
@@ -179,7 +179,7 @@ style files can re-export from `@andrewcgraves/a-theme/recipes`, and `themeToken
 **Civic Scanner.** Hairline was drawn for its redesign (P-CIV-28), so it moves onto the theme
 rather than keeping its own palette. That means dropping, in its `globals.css`:
 
-- its own `@theme` colours: its `line` and `line-strong` become `border` and `border-strong`, its
+- its own `@theme` colours: its `line` and `line-strong` both become `border`, its
   blue accent (`#1d5a92`) becomes ink for actions and coral for focus and links;
 - its dark mode (`prefers-color-scheme: dark` overrides), since the theme is light only;
 - its status colours for scheduled, held and cancelled, in favour of the `BADGE_*` recipes;

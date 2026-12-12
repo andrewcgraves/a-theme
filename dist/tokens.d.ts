@@ -10,24 +10,17 @@
  */
 export declare const color: {
   readonly ink: "#111113";
-  readonly "ink-true": "#000000";
   readonly "ink-muted": "#5b5b63";
   readonly "ink-faint": "#a1a1aa";
   readonly white: "#ffffff";
   readonly surface: "#fafafa";
-  readonly border: "#ececee";
-  readonly "border-strong": "#dcdce0";
-  readonly placeholder: "#d9d9d9";
+  readonly border: "#e4e4e7";
   readonly coral: "#e1665b";
-  readonly apricot: "#ef9261";
-  readonly slate: "#1e293b";
   readonly error: "#b8473d";
 };
 /** Semantic aliases. In CSS these point at the colour variable, not a copy of it. */
 export declare const colorAlias: {
   readonly primary: "ink";
-  readonly focus: "coral";
-  readonly accent: "coral";
 };
 export declare const font: {
   readonly display: '"Inter Variable", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
@@ -120,23 +113,16 @@ export declare const layout: {
 export declare const tokens: {
   readonly color: {
     readonly ink: "#111113";
-    readonly "ink-true": "#000000";
     readonly "ink-muted": "#5b5b63";
     readonly "ink-faint": "#a1a1aa";
     readonly white: "#ffffff";
     readonly surface: "#fafafa";
-    readonly border: "#ececee";
-    readonly "border-strong": "#dcdce0";
-    readonly placeholder: "#d9d9d9";
+    readonly border: "#e4e4e7";
     readonly coral: "#e1665b";
-    readonly apricot: "#ef9261";
-    readonly slate: "#1e293b";
     readonly error: "#b8473d";
   };
   readonly colorAlias: {
     readonly primary: "ink";
-    readonly focus: "coral";
-    readonly accent: "coral";
   };
   readonly font: {
     readonly display: '"Inter Variable", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';

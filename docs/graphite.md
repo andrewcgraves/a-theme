@@ -10,19 +10,18 @@ coral that reads on dark.
 
 ## Colour
 
-| Role        | Hairline  | Graphite  | Note                                                   |
-| ----------- | --------- | --------- | ------------------------------------------------------ |
-| Ground      | `#ffffff` | `#0d0d0f` | The page.                                              |
-| Surface     | `#fafafa` | `#141417` | Quiet fills: segmented track, current tab, hover.      |
-| Raised      | `#ffffff` | `#1b1b1f` | Cards and panels. Graphite uses three layers, not one. |
-| Line        | `#ececee` | `#25252a` | `border`                                               |
-| Line strong | `#dcdce0` | `#34343b` | `border-strong`                                        |
-| Ink         | `#111113` | `#ededf0` | Text and the primary fill.                             |
-| Ink muted   | `#5b5b63` | `#a0a0ab` |                                                        |
-| Ink faint   | `#a1a1aa` | `#5d5d67` | Placeholders and disabled text.                        |
-| Coral       | `#e1665b` | `#ef7a6f` | Lifted on dark so it passes as text there.             |
-| Primary     | `#111113` | `#ededf0` | Ink, inverted.                                         |
-| Error       | `#b8473d` | `#f29086` |                                                        |
+| Role      | Hairline  | Graphite  | Note                                                   |
+| --------- | --------- | --------- | ------------------------------------------------------ |
+| Ground    | `#ffffff` | `#0d0d0f` | The page.                                              |
+| Surface   | `#fafafa` | `#141417` | Quiet fills: segmented track, current tab, hover.      |
+| Raised    | `#ffffff` | `#1b1b1f` | Cards and panels. Graphite uses three layers, not one. |
+| Line      | `#e4e4e7` | `#25252a` | `border`: every divider, outline and loading block.    |
+| Ink       | `#111113` | `#ededf0` | Text and the primary fill.                             |
+| Ink muted | `#5b5b63` | `#a0a0ab` |                                                        |
+| Ink faint | `#a1a1aa` | `#5d5d67` | Placeholders and disabled text.                        |
+| Coral     | `#e1665b` | `#ef7a6f` | Lifted on dark so it passes as text there.             |
+| Primary   | `#111113` | `#ededf0` | Ink, inverted.                                         |
+| Error     | `#b8473d` | `#f29086` |                                                        |
 
 ## Type and shape
 

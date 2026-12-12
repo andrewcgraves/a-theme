@@ -17,7 +17,7 @@ const svg = (path) => readFileSync(join(root, "assets", path), "utf8").replace(/
 function section(id, title, body) {
   return `
 <section id="${id}" class="flex flex-col gap-6 border-t border-border py-10">
-  <h2 class="t-heading text-ink-true">${title}</h2>
+  <h2 class="t-heading text-ink">${title}</h2>
   ${body}
 </section>`;
 }
@@ -232,7 +232,7 @@ const html = `<!doctype html>
 <main class="mx-auto flex max-w-(--page-max-width) flex-col px-(--page-gutter) py-12">
   <header class="flex flex-col gap-3 pb-10">
     <span class="t-label text-ink-muted">a-theme</span>
-    <h1 class="t-display text-ink-true">Theme preview</h1>
+    <h1 class="t-display text-ink">Theme preview</h1>
     <p class="t-lead text-ink-muted">Hairline, light only. Every token, text role, recipe, component class and asset in the library, drawn with the built CSS.</p>
   </header>
   ${section("colors", "Colors", `<div class="grid grid-cols-6 gap-6">${colours}</div>`)}
