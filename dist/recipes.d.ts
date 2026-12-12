@@ -28,6 +28,13 @@ export declare const SECONDARY_BUTTON_CLASS =
 /** Quiet actions such as Skip: no line until hovered. */
 export declare const GHOST_BUTTON_CLASS =
   "t-action inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-(--radius-field) border px-3.5 transition-colors duration-200 ease-(--ease-smooth) disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-ink-faint border-transparent bg-transparent text-ink-muted hover:bg-surface hover:text-ink";
+/**
+ * Just text, no box: Show more, Edit, Next. Ink with a coral underline on
+ * hover, like an inline link, but a button. Still 32px tall so it lines up
+ * with other buttons in a row.
+ */
+export declare const TEXT_BUTTON_CLASS =
+  "t-action inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap text-ink decoration-coral decoration-1 underline-offset-3 hover:underline disabled:cursor-not-allowed disabled:text-ink-faint disabled:no-underline";
 /** A secondary button that stays pressed: set aria-pressed. */
 export declare const TOGGLE_BUTTON_CLASS =
   "t-action inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-(--radius-field) border px-3.5 transition-colors duration-200 ease-(--ease-smooth) disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-ink-faint border-border-strong bg-white text-ink hover:bg-surface aria-pressed:border-coral aria-pressed:bg-coral/8 aria-pressed:text-ink";

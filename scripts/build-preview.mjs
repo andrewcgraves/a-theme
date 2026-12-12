@@ -65,6 +65,8 @@ const buttons = `
   <button class="${recipes.PRIMARY_BUTTON_CLASS}">Create webhook</button>
   <button class="${recipes.SECONDARY_BUTTON_CLASS}">Cancel</button>
   <button class="${recipes.GHOST_BUTTON_CLASS}">Skip</button>
+  <button class="${recipes.TEXT_BUTTON_CLASS}">Show more</button>
+  <button class="arrow-link ${recipes.TEXT_BUTTON_CLASS}">Next <span class="arrow-right">${svg("icons/arrow-right.svg")}</span></button>
   <button class="${recipes.TOGGLE_BUTTON_CLASS}" aria-pressed="true">Selected</button>
   <button class="${recipes.TOGGLE_BUTTON_CLASS}" aria-pressed="false">Not selected</button>
   <button class="${recipes.DESTRUCTIVE_BUTTON_CLASS}">Delete</button>

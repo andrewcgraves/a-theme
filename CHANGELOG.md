@@ -31,7 +31,7 @@ The look moves to Hairline, light only. Apps on `v0.1.0` keep the old look until
 
 - Colours `border-strong` (`#dcdce0`) and the `primary` alias (ink).
 - Font `mono`: the system monospace, for dates, times and ids through `font-mono`.
-- Recipes `GHOST_BUTTON_CLASS`, `SEGMENTED_CLASS`, `SEGMENT_CLASS`, `TAB_LIST_CLASS`, `TAB_CLASS`,
+- Recipes `GHOST_BUTTON_CLASS`, `TEXT_BUTTON_CLASS`, `SEGMENTED_CLASS`, `SEGMENT_CLASS`, `TAB_LIST_CLASS`, `TAB_CLASS`,
   `BADGE_CLASS`, `BADGE_SCHEDULED_CLASS`, `BADGE_HELD_CLASS`, `BADGE_CANCELLED_CLASS`,
   `CHECKBOX_CLASS` and `CARD_CLASS`.
 - A test that recipes use only theme colours, so status never gets a colour of its own.
