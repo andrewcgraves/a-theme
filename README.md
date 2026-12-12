@@ -9,6 +9,18 @@ runs a grown-up copy of that theme (`website/src/theme.css`), so its additions a
 type scale and text roles, the error and faint ink colours, shadows, the button, field and link
 recipes, and its icons.
 
+## The look: Hairline
+
+From v0.2.0 the theme is **Hairline**: the same ink, white, coral, Inter and Open Sans, with grey
+fills traded for 1px lines, 32px controls, and labels and buttons in sentence case at 12 and 13px
+medium. It is **light only**. Ink is the primary colour; coral marks focus, selection, links and
+what's coming up. Status uses only those colours, never a green, blue or amber of its own: a
+coral dot for scheduled, grey for held, a dashed line and struck-through word for cancelled.
+
+A dark direction, Graphite, was drawn alongside it and kept as a reference only; nothing in `dist/`
+ships it. Its values are in [`docs/graphite.md`](docs/graphite.md). What changed from v0.1.0 is in
+[`CHANGELOG.md`](CHANGELOG.md).
+
 ## What's in it
 
 | Path                     | What it is                                                                                |
@@ -21,7 +33,7 @@ recipes, and its icons.
 | `dist/components.css`    | Opt-in classes: `.nav-pill`, `.arrow-link`, `.logo-triangle` and `.skeleton`.             |
 | `dist/fonts.css`         | Self-hosted Inter and Open Sans from Fontsource (SIL Open Font License 1.1).              |
 | `@andrewcgraves/a-theme` | JS/TS: the token objects plus `cssVar()`, `colorValue()` and `readColor()`.               |
-| `.../a-theme/recipes`    | Tailwind class strings for buttons, fields, links and list cards, for React and Vue.      |
+| `.../a-theme/recipes`    | Tailwind class strings: buttons, segmented toggle, tabs, badges, fields, links and cards. |
 | `assets/logos/`          | The AG mark (SVG with the hover triangle, 64px PNG, favicon) and the large dark logo.     |
 | `assets/icons/`          | Arrow left and right, globe, locate and pin, all drawn in `currentColor`.                 |
 
@@ -34,16 +46,18 @@ from GitHub at a tag:
 
 ```sh
 # andrewcgraves.com (yarn)
-yarn add @andrewcgraves/a-theme@github:andrewcgraves/a-theme#v0.1.0
+yarn add @andrewcgraves/a-theme@github:andrewcgraves/a-theme#v0.2.0
 
 # Sparks Effect website (npm)
-npm install @andrewcgraves/a-theme@github:andrewcgraves/a-theme#v0.1.0
+npm install @andrewcgraves/a-theme@github:andrewcgraves/a-theme#v0.2.0
 
 # Civic Scanner web (pnpm)
-pnpm add @andrewcgraves/a-theme@github:andrewcgraves/a-theme#v0.1.0
+pnpm add @andrewcgraves/a-theme@github:andrewcgraves/a-theme#v0.2.0
 ```
 
-Until a `v0.1.0` tag exists, use `#main` in place of the tag.
+`v0.2.0` is Hairline. `v0.1.0` is the earlier look (uppercase labels and buttons, grey fills,
+4px fields); an app that isn't ready for Hairline stays on that tag. Until a tag exists, use a
+commit hash in its place rather than `#main`, so an app only changes look when it's bumped.
 
 ## Use it
 
@@ -65,8 +79,9 @@ In the app's main stylesheet, after Tailwind:
 ```
 
 That gives every app the same utilities: `text-ink`, `bg-surface`, `border-border`, `bg-coral/10`,
-`font-display`, `rounded-field`, `shadow-panel`, `ease-smooth` and the rest, plus nine text roles,
-one per purpose. Headings, labels and buttons use Inter; reading text uses Open Sans.
+`font-display`, `font-mono`, `rounded-field`, `shadow-panel`, `ease-smooth` and the rest, plus
+nine text roles, one per purpose. Headings, labels and buttons use Inter; reading text uses Open
+Sans; dates, times and ids use the system monospace through `font-mono`.
 
 | Role        | Use                                | Replaces                                   |
 | ----------- | ---------------------------------- | ------------------------------------------ |
@@ -80,7 +95,7 @@ one per purpose. Headings, labels and buttons use Inter; reading text uses Open 
 | `t-label`   | Field labels, eyebrows, tags       | `t-eyebrow`, `t-tag`, site `.t-microlabel` |
 | `t-action`  | Button, nav and action-link text   | site `.t-btn`                              |
 
-Each role sets everything but colour, so pair it with a colour utility: `t-heading text-ink-true`.
+Each role sets everything but colour, so pair it with a colour utility: `t-heading text-ink`.
 A variant is a utility, not a new role: `t-small text-error` for an error, `t-small italic` for a
 caption. `test/typography.test.ts` fails if two roles end up looking the same.
 
@@ -88,9 +103,10 @@ caption. `test/typography.test.ts` fails if two roles end up looking the same.
 
 ```tsx
 // React (andrewcgraves.com, Civic Scanner)
-import { PRIMARY_BUTTON_CLASS } from "@andrewcgraves/a-theme/recipes";
+import { BADGE_SCHEDULED_CLASS, PRIMARY_BUTTON_CLASS } from "@andrewcgraves/a-theme/recipes";
 
 <button className={PRIMARY_BUTTON_CLASS}>Save</button>;
+<span className={BADGE_SCHEDULED_CLASS}>Scheduled</span>;
 ```
 
 ```vue
@@ -105,6 +121,18 @@ import { PRIMARY_BUTTON_CLASS } from "@andrewcgraves/a-theme/recipes";
 `theme.css` already tells Tailwind to read the recipes file inside the package, so their classes
 are generated without any `@source` line in the app.
 
+| Recipe                                                          | What it is                                                               |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `PRIMARY_`, `SECONDARY_`, `DESTRUCTIVE_BUTTON_CLASS`            | 32px buttons: solid ink, white with a line, error text.                  |
+| `TEXT_BUTTON_CLASS`                                             | A button that is just text: ink, coral underline on hover.               |
+| `TOGGLE_BUTTON_CLASS`, `PRESSED_CHOICE_CLASS`                   | A secondary button that stays pressed (`aria-pressed`) in coral.         |
+| `SEGMENTED_CLASS`, `SEGMENT_CLASS`                              | Upcoming / Past / All: a track and its options (`aria-pressed`).         |
+| `TAB_LIST_CLASS`, `TAB_CLASS`                                   | Tabs and nav links; the current one has `aria-current` or `-selected`.   |
+| `BADGE_CLASS`, `BADGE_SCHEDULED_`, `_HELD_`, `_CANCELLED_CLASS` | Pills with a dot in theme colours only.                                  |
+| `FIELD_LABEL_CLASS`, `FIELD_INPUT_CLASS`, `CHECKBOX_CLASS`      | 32px fields with a coral focus border and ring; ink checkboxes.          |
+| `ACTION_LINK_CLASS`, `INLINE_LINK_CLASS`                        | Muted action links; ink inline links with a coral underline.             |
+| `CARD_CLASS`, `LIST_CARD_LINK_CLASS`, `LIST_CARD_FRAME_CLASS`   | Hairline panels; a list card that's a link, and a dashed one that isn't. |
+
 ### Tokens in code
 
 ```ts
@@ -112,7 +140,7 @@ import { color, cssVar, readColor } from "@andrewcgraves/a-theme";
 
 cssVar("coral"); // "var(--color-coral)", for inline styles
 readColor("coral"); // "#e1665b", or the app's override, for MapLibre paint or a canvas
-color.ink; // "#121212"
+color.ink; // "#111113"
 ```
 
 ### Assets
@@ -137,7 +165,7 @@ daisyUI theme can point its colours at the shared tokens and keep its radii, whi
   name: "default-theme";
   default: true;
   --color-primary: var(--color-coral);
-  --color-secondary: var(--color-apricot);
+  --color-secondary: #ef9261; /* apricot, now kept in the site */
   /* radius and size lines as they are today */
 }
 ```
@@ -148,40 +176,38 @@ style files can re-export from `@andrewcgraves/a-theme/recipes`, and `themeToken
 `readColor()`. To keep its 1px focus hairline, it sets `--focus-ring-width: 1px` and
 `--focus-ring-offset: 1px` in its own `:root`.
 
-**Civic Scanner.** It has its own palette and isn't a drop-in yet; see below. The Site Design
-Refresh project (P-CIV-28) is the place to decide whether it moves to this theme or this theme
-grows a second palette.
+**Civic Scanner.** Hairline was drawn for its redesign (P-CIV-28), so it moves onto the theme
+rather than keeping its own palette. That means dropping, in its `globals.css`:
+
+- its own `@theme` colours: its `line` and `line-strong` both become `border`, its
+  blue accent (`#1d5a92`) becomes ink for actions and coral for focus and links;
+- its dark mode (`prefers-color-scheme: dark` overrides), since the theme is light only;
+- its status colours for scheduled, held and cancelled, in favour of the `BADGE_*` recipes;
+- the system font stack, for Inter and Open Sans. Its CSP allows fonts from `'self'` only, which
+  `fonts.css` meets because the fonts are bundled.
+
+Its AI palette and error surface have no counterpart here yet; that's a choice for P-CIV-28.
 
 ## Where the apps disagree
 
 These are the choices made here. Each is one value in `src/tokens.ts` or `css/` to change.
 
-- **Labels.** The site's micro label is 10px; Sparks Effect's eyebrow is 12px italic Open Sans and
-  its tag 12px bold Inter. This has one `t-label`: 12px Inter semibold, upright, uppercase.
-- **Titles.** The site's card title is 24px; Sparks Effect's h3 is 20px. This has one `t-title`
-  at 20px, and Sparks Effect's 17px wordmark folds into the 16px `t-subhead`.
+- **Labels.** The site's micro label is 10px uppercase; Sparks Effect's eyebrow is 12px italic
+  Open Sans and its tag 12px bold Inter. This has one `t-label`: 12px Inter medium, sentence case.
+- **Titles.** The site's card title is 24px; Sparks Effect's h3 is 20px. This has `t-title` at
+  16px and `t-subhead` at 14px, both semibold.
+- **Button text.** Both apps uppercase it. `t-action` is 13px medium in sentence case.
+- **Body text.** Both apps read at 16px. `t-body` is 15px; the root stays 16px, so rem units don't
+  change.
 - **Text selection.** The site selects in solid coral with white text (3.4:1). This uses Sparks
   Effect's ink on a 30% coral tint.
 - **Focus ring.** The site draws 2px with a 3px offset; Sparks Effect draws a 1px hairline. This
-  uses the site's 2px, with both as variables.
+  uses the site's 2px, with both as variables. Fields show a coral border and a faint coral ring
+  in its place.
 - **Fonts.** The site loads Inter and Open Sans from Google Fonts; Sparks Effect self-hosts the
   variable versions. This self-hosts, and the font stacks name both, so either way works.
-- **Button text.** The site's `.t-btn` isn't uppercase (its nav uppercases in code); `t-action`
-  is.
-
-Civic Scanner differs much more, and nothing in it was changed:
-
-- It uses the system font stack, not Inter and Open Sans.
-- Its accent and focus colour is blue (`#1d5a92`), not coral.
-- The same names mean different things: its `--color-surface` is white (here `#f4f4f5`), its ink
-  is `#1a1d21` (here `#121212`), its muted ink is `#4b535e` (here `#4a4a4f`), and it calls lines
-  `line` where this calls them `border`.
-- It has a dark mode. This theme is light only.
-- It has status colours (scheduled, held, cancelled), an AI palette and an error surface that
-  have no counterpart here.
-
-Imported into Civic Scanner as it stands, `theme.css` would turn its focus ring coral and change
-its surface and ink colours wherever its own `@theme` doesn't come after the import.
+- **Nav.** The site's ink `.nav-pill` stays in `components.css` for the site; Hairline apps use
+  `TAB_CLASS`, a surface fill with a hairline.
 
 ## Preview
 

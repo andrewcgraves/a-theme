@@ -1,6 +1,6 @@
 {
   "name": "@andrewcgraves/a-theme",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared design tokens, CSS and assets for Andrew's apps: andrewcgraves.com, Sparks Effect and Civic Scanner.",
   "license": "UNLICENSED",
   "private": true,

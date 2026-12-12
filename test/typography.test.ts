@@ -36,8 +36,9 @@ describe("text roles: one per purpose", () => {
     expect(new Set(looks).size).toBe(looks.length);
   });
 
-  it("uses only the theme's two faces: display for headings and UI, body for reading", () => {
-    expect(Object.keys(font)).toEqual(["display", "body"]);
+  it("sets roles in two faces: display for headings and UI, body for reading", () => {
+    // mono is for data (dates, ids) through font-mono, never a text role.
+    expect(Object.keys(font)).toEqual(["display", "body", "mono"]);
     for (const body of Object.values(roles)) {
       expect(["var(--font-display)", "var(--font-body)"]).toContain(prop(body, "font-family"));
     }
