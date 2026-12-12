@@ -124,7 +124,7 @@ are generated without any `@source` line in the app.
 | Recipe                                                          | What it is                                                               |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | `PRIMARY_`, `SECONDARY_`, `GHOST_`, `DESTRUCTIVE_BUTTON_CLASS`  | 32px buttons: solid ink, white with a line, quiet, error text.           |
-| `TOGGLE_BUTTON_CLASS`, `SELECTED_CHOICE_CLASS`                  | A secondary button that stays pressed (`aria-pressed`) in coral.         |
+| `TOGGLE_BUTTON_CLASS`, `PRESSED_CHOICE_CLASS`                   | A secondary button that stays pressed (`aria-pressed`) in coral.         |
 | `SEGMENTED_CLASS`, `SEGMENT_CLASS`                              | Upcoming / Past / All: a track and its options (`aria-pressed`).         |
 | `TAB_LIST_CLASS`, `TAB_CLASS`                                   | Tabs and nav links; the current one has `aria-current` or `-selected`.   |
 | `BADGE_CLASS`, `BADGE_SCHEDULED_`, `_HELD_`, `_CANCELLED_CLASS` | Pills with a dot in theme colours only.                                  |

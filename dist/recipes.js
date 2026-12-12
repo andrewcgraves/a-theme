@@ -16,7 +16,10 @@ export const HIT_AREA_CLASS = "pointer-coarse:min-h-11 pointer-coarse:py-3 point
 /** Every button: 32px tall, 1px border, 6px corners, sentence-case 13px text. */
 const BUTTON_BASE_CLASS =
   "t-action inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-(--radius-field) border px-3.5 transition-colors duration-200 ease-(--ease-smooth) disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-ink-faint";
-export const SELECTED_CHOICE_CLASS = "border-coral bg-coral/8 text-ink";
+/**
+ * The coral selected look, on anything marked aria-pressed="true". The toggle
+ * button uses it; add it to another control that toggles the same way.
+ */
 export const PRESSED_CHOICE_CLASS =
   "aria-pressed:border-coral aria-pressed:bg-coral/8 aria-pressed:text-ink";
 /** The one main action on a screen: solid ink. */

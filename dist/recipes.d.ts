@@ -13,7 +13,10 @@
 /** A coarse pointer grows a small target to 44px without changing its layout. */
 export declare const HIT_AREA_CLASS =
   "pointer-coarse:min-h-11 pointer-coarse:py-3 pointer-coarse:-my-3";
-export declare const SELECTED_CHOICE_CLASS = "border-coral bg-coral/8 text-ink";
+/**
+ * The coral selected look, on anything marked aria-pressed="true". The toggle
+ * button uses it; add it to another control that toggles the same way.
+ */
 export declare const PRESSED_CHOICE_CLASS =
   "aria-pressed:border-coral aria-pressed:bg-coral/8 aria-pressed:text-ink";
 /** The one main action on a screen: solid ink. */

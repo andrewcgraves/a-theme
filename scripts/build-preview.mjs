@@ -76,7 +76,6 @@ const buttons = `
     <button class="${recipes.SEGMENT_CLASS}" aria-pressed="false">Past</button>
     <button class="${recipes.SEGMENT_CLASS}" aria-pressed="false">All</button>
   </div>
-  <span class="rounded-field border px-3 py-1.5 t-small ${recipes.SELECTED_CHOICE_CLASS}">Selected choice</span>
 </div>`;
 
 const fields = `

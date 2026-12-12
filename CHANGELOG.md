@@ -20,6 +20,8 @@ The look moves to Hairline, light only. Apps on `v0.1.0` keep the old look until
 - **Links.** Inline links are ink with a coral underline. Action links no longer underline on
   hover. List cards are white with a hairline; a list card frame is dashed.
 - **Selected and pressed** states use an 8% coral tint (was 10%).
+- **Removed `SELECTED_CHOICE_CLASS`.** It duplicated the pressed toggle button. Use `TOGGLE_BUTTON_CLASS`, or `PRESSED_CHOICE_CLASS` with `aria-pressed` on another control.
+- **`.arrow-link`** now lines its arrow up with the text on its own, without needing a flex class from the app.
 - **base.css** sets body text at the body step (15px) and keeps the root at 16px.
 
 ### Added
