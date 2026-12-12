@@ -35,12 +35,13 @@ describe("dist/theme.css in a Tailwind 4 build", () => {
   });
 
   it("generates the classes the recipes use, from inside the package", () => {
-    expect(css).toContain(".bg-coral\\/8");
+    expect(css).toContain(".aria-pressed\\:bg-coral\\/8");
     expect(css).toContain(".border-border-strong");
     expect(css).toContain(".line-through");
     expect(css).toContain(".pointer-coarse\\:min-h-11");
     expect(css).toContain(".t-action {");
     expect(css).toContain(".rounded-\\(--radius-field\\)");
+    expect(css).toContain(".rounded-\\(--radius-card\\)");
   });
 
   it("resolves the self-hosted fonts", () => {
