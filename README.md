@@ -123,7 +123,7 @@ are generated without any `@source` line in the app.
 
 | Recipe                                                          | What it is                                                               |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `PRIMARY_`, `SECONDARY_`, `GHOST_`, `DESTRUCTIVE_BUTTON_CLASS`  | 32px buttons: solid ink, white with a line, quiet, error text.           |
+| `PRIMARY_`, `SECONDARY_`, `DESTRUCTIVE_BUTTON_CLASS`            | 32px buttons: solid ink, white with a line, error text.                  |
 | `TEXT_BUTTON_CLASS`                                             | A button that is just text: ink, coral underline on hover.               |
 | `TOGGLE_BUTTON_CLASS`, `PRESSED_CHOICE_CLASS`                   | A secondary button that stays pressed (`aria-pressed`) in coral.         |
 | `SEGMENTED_CLASS`, `SEGMENT_CLASS`                              | Upcoming / Past / All: a track and its options (`aria-pressed`).         |

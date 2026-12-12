@@ -26,10 +26,8 @@ export const PRESSED_CHOICE_CLASS =
 export const PRIMARY_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-primary bg-primary text-white hover:border-ink-muted hover:bg-ink-muted`;
 /** Everything else: white with a line. */
 export const SECONDARY_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-border bg-white text-ink hover:bg-surface`;
-/** Quiet actions such as Skip: no line until hovered. */
-export const GHOST_BUTTON_CLASS = `${BUTTON_BASE_CLASS} border-transparent bg-transparent text-ink-muted hover:bg-surface hover:text-ink`;
 /**
- * Just text, no box: Show more, Edit, Next. Ink with a coral underline on
+ * Just text, no box: Skip, Show more, Edit, Next. Ink with a coral underline on
  * hover, like an inline link, but a button. Still 32px tall so it lines up
  * with other buttons in a row.
  */

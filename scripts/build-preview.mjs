@@ -64,7 +64,6 @@ const buttons = `
 <div class="flex flex-wrap items-center gap-3">
   <button class="${recipes.PRIMARY_BUTTON_CLASS}">Create webhook</button>
   <button class="${recipes.SECONDARY_BUTTON_CLASS}">Cancel</button>
-  <button class="${recipes.GHOST_BUTTON_CLASS}">Skip</button>
   <button class="${recipes.TEXT_BUTTON_CLASS}">Show more</button>
   <button class="arrow-link ${recipes.TEXT_BUTTON_CLASS}">Next <span class="arrow-right">${svg("icons/arrow-right.svg")}</span></button>
   <button class="${recipes.TOGGLE_BUTTON_CLASS}" aria-pressed="true">Selected</button>

@@ -25,11 +25,8 @@ export declare const PRIMARY_BUTTON_CLASS =
 /** Everything else: white with a line. */
 export declare const SECONDARY_BUTTON_CLASS =
   "t-action inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-(--radius-field) border px-3.5 transition-colors duration-200 ease-(--ease-smooth) disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-ink-faint border-border bg-white text-ink hover:bg-surface";
-/** Quiet actions such as Skip: no line until hovered. */
-export declare const GHOST_BUTTON_CLASS =
-  "t-action inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-(--radius-field) border px-3.5 transition-colors duration-200 ease-(--ease-smooth) disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-ink-faint border-transparent bg-transparent text-ink-muted hover:bg-surface hover:text-ink";
 /**
- * Just text, no box: Show more, Edit, Next. Ink with a coral underline on
+ * Just text, no box: Skip, Show more, Edit, Next. Ink with a coral underline on
  * hover, like an inline link, but a button. Still 32px tall so it lines up
  * with other buttons in a row.
  */
