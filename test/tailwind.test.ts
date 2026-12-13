@@ -43,6 +43,14 @@ describe("dist/theme.css in a Tailwind 4 build", () => {
     expect(css).toContain(".rounded-\\(--radius-card\\)");
   });
 
+  it("draws the current tab's bar on the line below the row", () => {
+    expect(css).toContain("top: calc(50% + 0.875rem + var(--tab-rule-gap,0.75rem) - 1px)");
+    expect(css).toContain(
+      '.aria-\\[current\\=page\\]\\:after\\:opacity-100[aria-current="page"]::after'
+    );
+    expect(css).toContain(".aria-selected\\:after\\:opacity-100");
+  });
+
   it("resolves the self-hosted fonts", () => {
     expect(css).toContain("font-family: 'Inter Variable'");
     expect(css).toContain("font-family: 'Open Sans Variable'");

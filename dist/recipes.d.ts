@@ -47,14 +47,20 @@ export declare const SEGMENTED_CLASS =
  */
 export declare const SEGMENT_CLASS =
   "t-action inline-flex h-6.5 cursor-pointer items-center rounded-(--radius-field) border border-transparent px-3 text-ink-muted transition-colors duration-200 ease-(--ease-smooth) hover:text-ink aria-pressed:border-border aria-pressed:bg-white aria-pressed:text-ink aria-selected:border-border aria-selected:bg-white aria-selected:text-ink";
-/** A row of tabs or nav links. */
-export declare const TAB_LIST_CLASS = "flex gap-1";
 /**
- * One tab or nav link. The current one, marked aria-current="page" or
- * aria-selected="true", gets a surface fill and a hairline.
+ * A row of tabs or nav links. Put the row 12px above a 1px line (a bar with
+ * `py-3 border-b`, or `pb-3 border-b` under the row) and the current tab's bar
+ * lands on that line. For another gap, set `--tab-rule-gap` on the row.
+ */
+export declare const TAB_LIST_CLASS = "flex items-center gap-1 *:flex";
+/**
+ * One tab or nav link: plain muted text with a surface fill on hover. The
+ * current one, marked aria-current="page" or aria-selected="true", turns ink
+ * and gets a 2px ink bar on the line below the row. The bar is placed from the
+ * tab's centre, so HIT_AREA_CLASS doesn't move it.
  */
 export declare const TAB_CLASS =
-  "t-action inline-flex h-7 cursor-pointer items-center rounded-(--radius-field) px-2.5 text-ink-muted transition-colors duration-200 ease-(--ease-smooth) hover:bg-surface hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:inset-ring aria-[current=page]:inset-ring-border aria-selected:bg-surface aria-selected:text-ink aria-selected:inset-ring aria-selected:inset-ring-border";
+  "t-action relative inline-flex h-7 cursor-pointer items-center rounded-(--radius-field) px-2.5 text-ink-muted transition-colors duration-200 ease-(--ease-smooth) hover:bg-surface hover:text-ink after:pointer-events-none after:absolute after:inset-x-2.5 after:top-[calc(50%+0.875rem+var(--tab-rule-gap,0.75rem)-1px)] after:h-0.5 after:rounded-(--radius-pill) after:bg-ink after:opacity-0 aria-[current=page]:text-ink aria-[current=page]:after:opacity-100 aria-selected:text-ink aria-selected:after:opacity-100";
 /** Neutral badge with no dot, for counts and tags. */
 export declare const BADGE_CLASS =
   "t-label inline-flex h-5 items-center gap-1.5 whitespace-nowrap rounded-(--radius-pill) border px-2 border-border text-ink";
