@@ -111,12 +111,12 @@ const links = `
 
 const navigation = `
 <div class="flex flex-col gap-6">
-  <nav class="${recipes.TAB_LIST_CLASS}" aria-label="Example">
+  <nav class="${recipes.TAB_LIST_CLASS} border-b border-border py-3" aria-label="Example">
     <a href="#navigation" class="${recipes.TAB_CLASS}" aria-current="page">Agencies</a>
     <a href="#navigation" class="${recipes.TAB_CLASS}">Meetings</a>
     <a href="#navigation" class="${recipes.TAB_CLASS}">Dashboard</a>
   </nav>
-  <div class="${recipes.TAB_LIST_CLASS}" role="tablist" aria-label="Example tabs">
+  <div class="${recipes.TAB_LIST_CLASS} border-b border-border pb-3" role="tablist" aria-label="Example tabs">
     <button class="${recipes.TAB_CLASS}" role="tab" aria-selected="true">Agenda</button>
     <button class="${recipes.TAB_CLASS}" role="tab" aria-selected="false">Transcript</button>
     <button class="${recipes.TAB_CLASS}" role="tab" aria-selected="false">Summary</button>

@@ -127,7 +127,7 @@ are generated without any `@source` line in the app.
 | `TEXT_BUTTON_CLASS`                                             | A button that is just text: ink, coral underline on hover.               |
 | `TOGGLE_BUTTON_CLASS`, `PRESSED_CHOICE_CLASS`                   | A secondary button that stays pressed (`aria-pressed`) in coral.         |
 | `SEGMENTED_CLASS`, `SEGMENT_CLASS`                              | Upcoming / Past / All: a track and its options (`aria-pressed`).         |
-| `TAB_LIST_CLASS`, `TAB_CLASS`                                   | Tabs and nav links; the current one has `aria-current` or `-selected`.   |
+| `TAB_LIST_CLASS`, `TAB_CLASS`                                   | Tabs and nav links; the current one gets an ink bar on the line below.   |
 | `BADGE_CLASS`, `BADGE_SCHEDULED_`, `_HELD_`, `_CANCELLED_CLASS` | Pills with a dot in theme colours only.                                  |
 | `FIELD_LABEL_CLASS`, `FIELD_INPUT_CLASS`, `CHECKBOX_CLASS`      | 32px fields with a coral focus border and ring; ink checkboxes.          |
 | `ACTION_LINK_CLASS`, `INLINE_LINK_CLASS`                        | Muted action links; ink inline links with a coral underline.             |
@@ -207,7 +207,7 @@ These are the choices made here. Each is one value in `src/tokens.ts` or `css/` 
 - **Fonts.** The site loads Inter and Open Sans from Google Fonts; Sparks Effect self-hosts the
   variable versions. This self-hosts, and the font stacks name both, so either way works.
 - **Nav.** The site's ink `.nav-pill` stays in `components.css` for the site; Hairline apps use
-  `TAB_CLASS`, a surface fill with a hairline.
+  `TAB_CLASS`: muted text, and an ink bar under the current one, on the line below the row.
 
 ## Preview
 

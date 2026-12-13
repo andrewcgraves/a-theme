@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.1: Ink underline tabs
+
+### Changed
+
+- **Tabs.** `TAB_CLASS` drops the boxed surface fill on the current tab. The current tab, marked
+  `aria-current="page"` or `aria-selected="true"`, turns ink and gets a 2px ink bar on the 1px line
+  below the row, like Vercel's tabs. Hover keeps the surface fill. The bar sits 12px below the
+  tab, so put the row 12px above its line (`py-3 border-b` on a bar, or `pb-3 border-b` under the
+  row), or set `--tab-rule-gap` on the row for another gap.
+- **`TAB_LIST_CLASS`** centres its items and makes each child a flex box, so a tab inside an `li`
+  keeps its 28px height.
+
 ## 0.2.0: Hairline
 
 The look moves to Hairline, light only. Apps on `v0.1.0` keep the old look until they bump.
